@@ -5,7 +5,7 @@
 
 /* ---------- Variables ---------- */
 /* Siempre oscuro: con el tema claro de Emby quedaba fondo oscuro con colores pensados para fondo blanco.
-   Son las variables del tema oscuro de Emby (el JS además cambia la hoja clara por la oscura). */
+   Son las variables del tema oscuro de Emby . */
 :root {
   --background-hue: 0 !important;
   --background-saturation: 0% !important;
@@ -461,11 +461,6 @@ html {
   background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.35), rgba(var(--nb-a2-rgb),.15)) !important; border-color: transparent !important; opacity: 1 !important;
 }
 .listItem:not(.navMenuOption):focus .listItem-content-bg, .listItem:not(.navMenuOption):focus .listItem-content-bg * { color: #fff !important; }
-/* menús anclados (nbPop): animación propia corta; Emby espera a que termine la de cierre para quitar el menú */
-@keyframes nbPopIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
-@keyframes nbPopOut { to { opacity: 0; transform: translateY(-4px) scale(.98); } }
-.dialog.nbPop { animation: nbPopIn .16s var(--nb-ease) both !important; transform-origin: top left !important; }
-.dialog.nbPop.dialog-close { animation: nbPopOut .12s ease-in both !important; }
 /* ===== móvil ===== */
 /* botones con texto debajo (Visto, Favorito…): sin caja; el icono va en un círculo de cristal */
 @media (max-width: 900px) {
@@ -480,15 +475,13 @@ html {
   .btnUserRating .ratingbutton-icon-withrating { background: rgba(251,113,133,.16) !important; border-color: rgba(251,113,133,.45) !important; }
   .btnPlaystate .playstatebutton-icon-played { background: rgba(52,211,153,.14) !important; border-color: rgba(52,211,153,.45) !important; }
 }
-/* móvil: menús sin botón de anclaje como hoja inferior ajustada al contenido; los anclados (audio, subtítulos…)
-   flotan junto al botón como en el ordenador (clase nbPop, la pone nebula-emby-home.js) */
-.dialog-fullscreen-lowres.nbPop { border-radius: 16px !important; padding: 6px 0 !important; box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px var(--nb-line) !important; }
-.dialog-fullscreen-lowres:has(> .actionSheetScroller):not(.nbPop) {
+/* móvil: los menús a pantalla completa de Emby, como hoja inferior ajustada al contenido */
+.dialog-fullscreen-lowres:has(> .actionSheetScroller) {
   min-height: 0 !important; height: auto !important; top: auto !important; bottom: 0 !important;
   border-radius: 22px 22px 0 0 !important; padding: 14px 0 calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   box-shadow: 0 -12px 40px rgba(0,0,0,.55) !important;
 }
-.dialog-fullscreen-lowres:has(> .actionSheetScroller):not(.nbPop)::before {
+.dialog-fullscreen-lowres:has(> .actionSheetScroller)::before {
   content: ""; position: absolute; top: 6px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(255,255,255,.22);
 }
 /* sin fondo oscuro detrás, el menú lateral y los menús flotantes se separan con sombra */

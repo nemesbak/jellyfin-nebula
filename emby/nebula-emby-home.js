@@ -158,54 +158,8 @@
     setTimeout(function () { b.click(); }, 350);
   }
 
-  // En pantallas estrechas o bajas Emby convierte los menús de audio, subtítulos… en una hoja a pantalla completa (con !important).
-  // Se dejan flotando junto al botón que los abrió, como en el ordenador.
-  var tocado = null, tocadoEn = 0;
-  document.addEventListener('pointerdown', function (e) {
-    var b = e.target.closest && e.target.closest('button, select, .selectContainer');
-    // lo tocado DENTRO de un menú (elegir una opción) no es un botón que abra otro: si no, el menú saltaba al cerrarse
-    if (b && !b.closest('.dialog')) { tocado = b.getBoundingClientRect(); tocadoEn = Date.now(); }
-  }, true);
-
-  function colocar(d) {
-    if (d.classList.contains('dialog-close') || !d.nbAncla) return;   // cerrándose: no moverlo
-    var s = d.style, ancla = d.nbAncla;
-    [['bottom', 'auto'], ['right', 'auto'], ['min-height', '0'], ['height', 'auto'], ['width', 'auto'],
-     ['max-width', 'calc(100vw - 20px)'], ['max-height', '70vh']].forEach(function (p) { s.setProperty(p[0], p[1], 'important'); });
-    var h = d.offsetHeight, w = d.offsetWidth, vh = window.innerHeight, vw = window.innerWidth;
-    var top = ancla.bottom + 6 + h <= vh - 8 ? ancla.bottom + 6 : Math.max(8, ancla.top - 6 - h);   // debajo si cabe; si no, encima
-    var left = Math.min(Math.max(10, ancla.left), vw - 10 - w);
-    s.setProperty('top', top + 'px', 'important');
-    s.setProperty('left', Math.max(10, left) + 'px', 'important');
-  }
-
-  function menusFlotantes() {
-    if (!tocado || Date.now() - tocadoEn > 1500) return;   // sin botón tocado: se queda como hoja
-    Array.prototype.forEach.call(document.querySelectorAll('.dialog-fullscreen-lowres:not(.nbPop)'), function (d) {
-      if (!d.querySelector(':scope > .actionSheetScroller')) return;
-      d.classList.add('nbPop');
-      d.nbAncla = tocado;   // el botón que lo abrió, fijo para este menú
-      // Emby reescribe el estilo al terminar de abrirlo: se coloca después y otra vez si lo vuelve a tocar
-      requestAnimationFrame(function () { colocar(d); });
-      var n = 0;
-      new MutationObserver(function (m, o) { if (++n > 6) return o.disconnect(); if (!/bottom: auto !important/.test(d.getAttribute('style') || '')) colocar(d); })
-        .observe(d, { attributes: true, attributeFilter: ['style'] });
-    });
-  }
-
-  // El tema solo está hecho para fondo oscuro. Si el dispositivo tiene elegido el tema claro (o el de Apple TV),
-  // se carga el oscuro de Emby en su lugar: si no, quedaba fondo oscuro con colores pensados para fondo blanco.
-  function temaOscuro() {
-    Array.prototype.forEach.call(document.querySelectorAll('link[href*="/themes/light/"], link[href*="/themes/appletv/"]'), function (l) {
-      l.href = l.href.replace(/\/themes\/(light|appletv)\//, '/themes/dark/');
-    });
-  }
-  temaOscuro();
-
   var pend = false;
   new MutationObserver(function () {
-    temaOscuro();
-    menusFlotantes();
     if (pend) return; pend = true;
     (document.hidden ? function (f) { setTimeout(f, 50); } : requestAnimationFrame)(function () { pend = false; if (enHome()) montar(); else autoplay(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
