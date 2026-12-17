@@ -4,6 +4,54 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ---------- Variables ---------- */
+/* Siempre oscuro: con el tema claro de Emby quedaba fondo oscuro con colores pensados para fondo blanco.
+   Son las variables del tema oscuro de Emby (el JS además cambia la hoja clara por la oscura). */
+:root {
+  --background-hue: 0 !important;
+  --background-saturation: 0% !important;
+  --background-lightness: 7.96% !important;
+  --theme-primary-color-hue: 116 !important;
+  --theme-primary-color-saturation: 41.7% !important;
+  --theme-primary-color-lightness: 50.2% !important;
+  --theme-text-color-hue: 0 !important;
+  --theme-text-color-saturation: 0% !important;
+  --theme-text-color-lightness: 100% !important;
+  --theme-text-color-alpha: 1 !important;
+  --theme-secondary-text-color-alpha: .6 !important;
+  --theme-accent-text-color-lightbg: green !important;
+  --theme-accent-text-color-darkbg: #6ccf65 !important;
+  --theme-accent-text-color: var(--theme-accent-text-color-darkbg) !important;
+  --theme-accent-text-color-darkbg-alt: hsl(209, 100%, 50.2%) !important;
+  --theme-accent-text-color-alt: var(--theme-accent-text-color-darkbg-alt) !important;
+  --button-background-hue: var(--background-hue) !important;
+  --button-background-saturation: var(--background-saturation) !important;
+  --button-background-lightness: calc(var(--background-lightness) + 12%) !important;
+  --button-background-alpha: .7 !important;
+  --button-background-blur-lightness: var(--button-background-lightness) !important;
+  --button-background-blur-alpha: var(--button-background-alpha) !important;
+  --button-blur-backdrop-filter: none !important;
+  --card-background-hue: var(--background-hue) !important;
+  --card-background-saturation: var(--background-saturation) !important;
+  --card-background-lightness: calc(var(--background-lightness) + 12%) !important;
+  --card-background-alpha: .7 !important;
+  --input-background-hue: var(--background-hue) !important;
+  --input-background-saturation: var(--background-saturation) !important;
+  --input-background-lightness: calc(var(--background-lightness) + 12%) !important;
+  --header-background: hsl(var(--background-hue), var(--background-saturation), calc(var(--background-lightness) + 5%)) !important;
+  --header-blur-background: rgba(40, 40, 40, .7) !important;
+  --line-background: hsla(var(--theme-text-color-hue), var(--theme-text-color-saturation), var(--theme-text-color-lightness), .14) !important;
+  --line-size: .08em !important;
+  --docked-drawer-background: hsla(var(--background-hue), var(--background-saturation), calc(var(--background-lightness) + 16%), .2) !important;
+  --dialog-border-width: 0 !important;
+  --focus-background-hue: 0 !important;
+  --focus-background-saturation: 0% !important;
+  --focus-background-lightness: 100% !important;
+  --focus-blur-background-lightness: 100% !important;
+  --focus-text-color-lightness: 0% !important;
+  --slider-lower-opacity: .7 !important;
+  color-scheme: dark;
+}
+.backgroundContainer.withBackdrop { background-color: rgba(0,0,0,.55) !important; }
 :root {
   --nb-bg: #0b0b0d;
   --nb-surface: #141418;
@@ -146,7 +194,7 @@ html {
 .button-link, a { transition: color .15s ease; }
 
 /* ---------- Ficha (película / serie) ---------- */
-.itemBackdrop { filter: saturate(1.1); }
+.itemBackdrop { filter: saturate(1.1) brightness(.88); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,.7) 60%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,.7) 60%, transparent 100%); }
 .detailMainContainerParent-fade { -webkit-mask-image: none; }
 .detailImageContainer-main .cardContent, .detailImageContainer .cardContent, .detailImageContainer img {
   border-radius: 20px !important; box-shadow: 0 30px 50px -22px rgba(0,0,0,.9) !important;
@@ -154,7 +202,7 @@ html {
 .detailImageContainer .card-hoverable:hover .cardBox { transform: translateY(-6px) !important; }
 .itemName, .detailTextContainer h1 { font-weight: 800 !important; letter-spacing: -.02em; }
 .mediaInfoItem { color: var(--nb-muted); }
-.mediaInfoText, .mediaInfoOfficialRating, .mediaInfoItem-border { border: 1px solid rgba(255,255,255,.18) !important; border-radius: 6px !important; padding: .05em .45em !important; }
+.mediaInfoText, .mediaInfoOfficialRating, .mediaInfoItem-border { border: 1px solid rgba(255,255,255,.16) !important; border-radius: 999px !important; background: rgba(255,255,255,.07) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: .15em .65em !important; font-weight: 600 !important; }
 .starRatingContainer .md-icon, .mediaInfoCriticRating { color: #fbbf24; }
 .overview-text, .itemOverview { line-height: 1.65 !important; color: #c9c9d3 !important; }
 .overview-expand, .btnExpand, .overview-text .button-link { color: var(--nb-a2) !important; font-weight: 600; }
@@ -168,10 +216,10 @@ html {
 .trackSelectionFieldContainer .selectLabel, .trackSelectionFieldContainer label { color: var(--nb-muted) !important; font-size: .8em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 
 /* reparto en círculos (Emby usa tarjetas verticales: se hacen cuadradas y redondas) */
-.peopleSection .cardContent.cardPadder-portrait, .peopleSection .cardOverlayContainer.cardPadder-portrait { padding-bottom: 100% !important; height: 0 !important; }
-.peopleSection .cardContent, .peopleSection .cardOverlayContainer, .peopleSection .cardImage { border-radius: 50% !important; }
-.peopleSection .card-hoverable:hover .cardBox { transform: translateY(-3px) !important; }
-.peopleSection .cardText { text-align: center !important; justify-content: center !important; padding-left: 0 !important; }
+.peopleSection .cardContent.cardPadder-portrait, .peopleSection .cardOverlayContainer.cardPadder-portrait, .castSection .cardContent.cardPadder-portrait, .castSection .cardOverlayContainer.cardPadder-portrait { padding-bottom: 100% !important; height: 0 !important; }
+.peopleSection .cardContent, .peopleSection .cardOverlayContainer, .peopleSection .cardImage, .castSection .cardContent, .castSection .cardOverlayContainer, .castSection .cardImage { border-radius: 50% !important; }
+.peopleSection .card-hoverable:hover .cardBox, .castSection .card-hoverable:hover .cardBox { transform: translateY(-3px) !important; }
+.peopleSection .cardText, .castSection .cardText { text-align: center !important; justify-content: center !important; padding-left: 0 !important; }
 
 /* chips de géneros / etiquetas / estudios */
 .itemGenres a, .itemTags a, .itemStudios a, .detailTextContainer .button-link.secondaryText {
@@ -207,9 +255,12 @@ html {
 /* ---------- Reproductor ---------- */
 .videoOsdBottom .btnPause, .osdPlayPauseButton, .videoOsd-btnPause { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; border-radius: 50% !important; }
 .emby-slider-background-lower, .mdl-slider-background-lower { background: var(--nb-grad) !important; }
+.mdl-slider::-webkit-slider-thumb, .emby-slider::-webkit-slider-thumb { background: var(--nb-a2) !important; box-shadow: 0 0 10px rgba(var(--nb-a2-rgb),.75) !important; border: 2px solid #fff !important; }
 
 /* ---------- Login ---------- */
 .loginPage, .view-startup-login { background: radial-gradient(900px 500px at 15% 10%, rgba(var(--nb-a1-rgb),.22), transparent 60%), radial-gradient(800px 500px at 90% 90%, rgba(var(--nb-a2-rgb),.14), transparent 60%), var(--nb-bg) !important; }
+.card[data-type="User"] .cardBox { border-radius: 50% !important; overflow: hidden; transition: transform .25s var(--nb-ease), box-shadow .25s var(--nb-ease) !important; }
+.card[data-type="User"]:hover .cardBox { transform: scale(1.08) !important; box-shadow: 0 0 0 3px var(--nb-a1), 0 12px 30px rgba(var(--nb-a1-rgb),.5) !important; }
 
 /* ---------- Carrusel destacado (nebula-home.js) ---------- */
 .nbHero {
