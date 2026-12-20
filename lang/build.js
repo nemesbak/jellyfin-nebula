@@ -13,7 +13,7 @@ const lineas = idiomas.map(f => {
 });
 const bloque = '/* LANG:BEGIN (generado por lang/build.js, no editar a mano) */\n  var T = {\n' + lineas.join(',\n') + '\n  };\n  /* LANG:END */';
 // CSS: html:lang(xx) { --nb-t-*: … } con los textos del tema (base antes que variante: pt, luego pt-BR)
-const VARS = { tags: 'tags', links: 'links', watched: 'watched', no_favs: 'nofavs' };
+const VARS = { tags: 'tags', links: 'links', no_favs: 'nofavs' };
 const ALIAS = { 'zh-tw': ['zh-hk', 'zh-mo'], 'zh-cn': ['zh-sg'], nb: ['nn', 'no'] };
 const cssTxt = v => '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\A ') + '"';
 // variantes (pt-BR) después de su base (pt): :lang(pt) también casa con pt-BR y la última regla gana

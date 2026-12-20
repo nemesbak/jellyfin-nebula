@@ -1,17 +1,17 @@
 #!/bin/bash
 # Nebula — instalador del carrusel para Jellyfin y Emby. Un solo comando en cualquier sistema:
 #
-#   curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | bash
+#   curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/nebula.sh | bash
 #
 # Busca solo todos los Jellyfin y Emby del equipo:
 #   · en Docker (Unraid, Docker, Compose, Portainer, Synology, Docker dentro de un LXC…): crea un contenedor
 #     pequeñito «nebula» que pone el carrusel y lo vuelve a poner tras cada actualización y cada reinicio.
 #   · instalados directamente (LXC de Proxmox, Debian, Ubuntu…): lo pone y deja una tarea cada 10 min.
 #
-# Quitarlo:   curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | bash -s -- --uninstall
+# Quitarlo:   curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/nebula.sh | bash -s -- --uninstall
 # Opcional:   JELLYFIN_API_KEY=… / EMBY_API_KEY=…  delante de «bash» para que ponga también el tema él solo.
 set -u
-REPO="https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main"
+REPO="https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2"
 INYECTOR="${NEBULA_INYECTOR:-$REPO/install/inject-docker.sh}"
 MODO="${1:-}"
 

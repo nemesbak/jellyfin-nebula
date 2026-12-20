@@ -16,13 +16,13 @@
 
 /* Textos del tema en el idioma de la página (Jellyfin pone lang en <html>): CSS puro, desde lang/*.json */
 /* LANG:BEGIN (generado por lang/build.js, no editar a mano) */
-html:lang(ca) { --nb-t-tags: "Etiquetes"; --nb-t-links: "Enllaços"; --nb-t-watched: "✓ Vist"; --nb-t-nofavs: "Encara no tens preferits\A Toca el ♥ a qualsevol pel·lícula o sèrie i apareixerà aquí"; }
-html:lang(de) { --nb-t-tags: "Tags"; --nb-t-links: "Links"; --nb-t-watched: "✓ Gesehen"; --nb-t-nofavs: "Du hast noch keine Favoriten\A Tippe auf das ♥ bei einem Film oder einer Serie, dann erscheint er hier"; }
-html:lang(es) { --nb-t-tags: "Etiquetas"; --nb-t-links: "Enlaces"; --nb-t-watched: "✓ Visto"; --nb-t-nofavs: "Aún no tienes favoritos\A Pulsa el ♥ en cualquier peli o serie y aparecerá aquí"; }
-html:lang(fr) { --nb-t-tags: "Étiquettes"; --nb-t-links: "Liens"; --nb-t-watched: "✓ Vu"; --nb-t-nofavs: "Vous n'avez pas encore de favoris\A Appuyez sur le ♥ d'un film ou d'une série et il apparaîtra ici"; }
-html:lang(it) { --nb-t-tags: "Tag"; --nb-t-links: "Link"; --nb-t-watched: "✓ Visto"; --nb-t-nofavs: "Non hai ancora preferiti\A Tocca il ♥ su un film o una serie e comparirà qui"; }
-html:lang(pt) { --nb-t-tags: "Etiquetas"; --nb-t-links: "Ligações"; --nb-t-watched: "✓ Visto"; --nb-t-nofavs: "Ainda não tens favoritos\A Toca no ♥ em qualquer filme ou série e aparecerá aqui"; }
-html:lang(pt-BR) { --nb-t-tags: "Tags"; --nb-t-links: "Links"; --nb-t-watched: "✓ Assistido"; --nb-t-nofavs: "Você ainda não tem favoritos\A Toque no ♥ em qualquer filme ou série e ele aparecerá aqui"; }
+html:lang(ca) { --nb-t-tags: "Etiquetes"; --nb-t-links: "Enllaços"; --nb-t-nofavs: "Encara no tens preferits\A Toca el ♥ a qualsevol pel·lícula o sèrie i apareixerà aquí"; }
+html:lang(de) { --nb-t-tags: "Tags"; --nb-t-links: "Links"; --nb-t-nofavs: "Du hast noch keine Favoriten\A Tippe auf das ♥ bei einem Film oder einer Serie, dann erscheint er hier"; }
+html:lang(es) { --nb-t-tags: "Etiquetas"; --nb-t-links: "Enlaces"; --nb-t-nofavs: "Aún no tienes favoritos\A Pulsa el ♥ en cualquier peli o serie y aparecerá aquí"; }
+html:lang(fr) { --nb-t-tags: "Étiquettes"; --nb-t-links: "Liens"; --nb-t-nofavs: "Vous n'avez pas encore de favoris\A Appuyez sur le ♥ d'un film ou d'une série et il apparaîtra ici"; }
+html:lang(it) { --nb-t-tags: "Tag"; --nb-t-links: "Link"; --nb-t-nofavs: "Non hai ancora preferiti\A Tocca il ♥ su un film o una serie e comparirà qui"; }
+html:lang(pt) { --nb-t-tags: "Etiquetas"; --nb-t-links: "Ligações"; --nb-t-nofavs: "Ainda não tens favoritos\A Toca no ♥ em qualquer filme ou série e aparecerá aqui"; }
+html:lang(pt-BR) { --nb-t-tags: "Tags"; --nb-t-links: "Links"; --nb-t-nofavs: "Você ainda não tem favoritos\A Toque no ♥ em qualquer filme ou série e ele aparecerá aqui"; }
 /* LANG:END */
 
 /* Base */
@@ -804,12 +804,8 @@ select { color-scheme: dark; }
 .listItem-largeImage .listItemButton:hover { background: rgba(255,255,255,.16) !important; }
 .playstatebutton-icon-played { color: #34d399 !important; }
 
-/* Episodio visto: imagen algo apagada y chip ✓ */
+/* Episodio visto: imagen algo apagada (Jellyfin ya pone su check verde; el chip «✓ Visto» lo repetía. Visto en el fork de Mrodrigue14) */
 .listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large { filter: saturate(.6) brightness(.8); }
-.listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large::before {
-  content: var(--nb-t-watched, "✓ Watched"); position: absolute; top: 8px; left: 8px; z-index: 2; font-size: .72em; font-weight: 700;
-  padding: .2em .65em; border-radius: 999px; background: rgba(16,185,129,.92); color: #fff;
-}
 
 /* Selector de temporadas / episodios del mismo season (fila horizontal) */
 .childrenItemsContainer.scrollSlider .card { scroll-snap-align: start; }
@@ -1231,3 +1227,13 @@ body:has(#videoOsdPage) header.MuiAppBar-root {
   background: transparent !important; border: none !important; box-shadow: none !important;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
+
+/* Botones de la esquina de las tarjetas (✓ ♥ ⋮): separados y sin tocar el borde; antes iban a 2px y el último
+   pegado a la esquina. El botón central de reproducir (si lo hay) siempre con el acento y el icono visible.
+   (Idea: fork de Mrodrigue14) */
+.cardOverlayButton-br { display: flex !important; align-items: center; gap: .4em; right: .5em !important; bottom: .5em !important; left: auto !important; margin: 0 !important; padding: 0 !important; }
+.cardOverlayButton-br .cardOverlayButton { flex: 0 0 auto; box-sizing: border-box; width: 2.4em !important; height: 2.4em !important; min-width: 0 !important; min-height: 0 !important; font-size: inherit !important; margin: 0 !important; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50% !important; }
+.cardOverlayButton-br .cardOverlayButton .material-icons { font-size: 1.3em; line-height: 1; }
+.cardOverlayFab-primary, .cardOverlayFab-primary:hover { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; }
+.cardOverlayFab-primary .material-icons, .cardOverlayFab-primary .cardOverlayButtonIcon { color: inherit !important; }

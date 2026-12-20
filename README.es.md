@@ -58,8 +58,11 @@ Efecto cristal · degradado violeta → cian · animaciones suaves · carrusel d
 **3.** En el cuadro **«Código CSS personalizado»**, pega esta línea:
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/nebula.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/nebula.css');
 ```
+
+> 📌 **Versiones fijas.** Los enlaces usan `@2`: siempre la última versión 2.x publicada, no lo último que se suba al repositorio. Así un cambio a medias nunca llega a tu servidor. Para quedarte en una versión exacta, cambia `@2` por `@2.0.0`.
+
 
 **4.** Pulsa **Guardar** abajo del todo.
 
@@ -82,7 +85,7 @@ Cambia el violeta → cian por otro color. Pon **solo una** de estas líneas:
 ![Colores de acento](screenshots/opcion-acentos.png)
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/acento-coral.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/acento-coral.css');
 ```
 
 Cambia `acento-coral` por el que quieras: `acento-coral` · `acento-esmeralda` · `acento-oceano` · `acento-rosa` · `acento-oro` · `acento-blanco`.
@@ -109,10 +112,10 @@ Jellyfin 12 pone las bibliotecas arriba. Si prefieres una barra más limpia:
 
 | Quiero… | Pega esta línea |
 |---|---|
-| Barra **mínima** (solo logo, búsqueda y usuario) | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/cabecera-minima.css');` |
-| Quitar solo las **bibliotecas** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/ocultar-bibliotecas-cabecera.css');` |
-| Quitar solo **Favoritos** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/ocultar-favoritos-cabecera.css');` |
-| Quitar solo el menú **«Más»** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/ocultar-menu-mas.css');` |
+| Barra **mínima** (solo logo, búsqueda y usuario) | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/cabecera-minima.css');` |
+| Quitar solo las **bibliotecas** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/ocultar-bibliotecas-cabecera.css');` |
+| Quitar solo **Favoritos** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/ocultar-favoritos-cabecera.css');` |
+| Quitar solo el menú **«Más»** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/ocultar-menu-mas.css');` |
 
 > No pierdes nada: las bibliotecas siguen en «Mis contenidos» de la portada y en el menú ☰.
 
@@ -123,7 +126,7 @@ Por defecto la ficha muestra el **logo** de la película. Si prefieres el nombre
 ![Logo o título en texto](screenshots/opcion-titulo.jpg)
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/titulo-en-texto.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/titulo-en-texto.css');
 ```
 
 ### 🃏 Texto de las tarjetas centrado
@@ -133,7 +136,7 @@ Nebula alinea el título y el año a la izquierda. Para centrarlos como en Jelly
 ![Texto de tarjetas](screenshots/opcion-tarjetas.jpg)
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/tarjetas-texto-centrado.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/tarjetas-texto-centrado.css');
 ```
 
 ### 🐢 Sin animaciones
@@ -141,7 +144,7 @@ Nebula alinea el título y el año a la izquierda. Para centrarlos como en Jelly
 Para equipos lentos, televisores o si simplemente no te gustan los efectos. Todo aparece al instante:
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/sin-animaciones.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/sin-animaciones.css');
 ```
 
 ### 📋 Ejemplo completo
@@ -149,9 +152,9 @@ Para equipos lentos, televisores o si simplemente no te gustan los efectos. Todo
 Así quedaría el cuadro con el tema + color coral + barra mínima:
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/nebula.css');
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/acento-coral.css');
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/cabecera-minima.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/nebula.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/acento-coral.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/cabecera-minima.css');
 ```
 
 > ⚠️ Las líneas `@import` tienen que ir **al principio** del cuadro, antes de cualquier otro CSS que tengas.
@@ -176,7 +179,7 @@ Así quedaría el cuadro con el tema + color coral + barra mínima:
 **1. El tema (1 minuto):** en Emby pulsa el engranaje **⚙ (Gestionar Emby Server) → Panel de control → General**, y en **«Personalizar CSS»** pega:
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/emby/nebula-emby.css');
+@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/emby/nebula-emby.css');
 ```
 
 Guarda y recarga con **Ctrl + F5**.
@@ -236,7 +239,7 @@ El carrusel es la **imagen grande de la portada** que va pasando sola: títulos 
 Abre la **terminal del equipo donde está Jellyfin o Emby**, pega esto y pulsa Enter:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | bash
+curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/nebula.sh | bash
 ```
 
 Recarga Jellyfin/Emby con **Ctrl + F5**. ¡Ya está! 🎉
@@ -254,7 +257,7 @@ El instalador lo hace todo solo:
 | 🟤 **Proxmox** (LXC o VM) | Pégalo **dentro** del LXC o la VM donde está Jellyfin/Emby: selecciónalo en la lista de la izquierda → **Console**. *No* en la consola del propio Proxmox. |
 | 🐳 **Docker en Linux** (Ubuntu, Debian, Raspberry Pi…) | Cualquier terminal o SSH. Si pide permisos, usa `… \| sudo bash`. |
 | 🔵 **Synology / QNAP** | Activa **SSH** (Synology: *Panel de control → Terminal y SNMP*), entra con PuTTY o la terminal, escribe `sudo -i` y pega. |
-| 🐧 **Jellyfin/Emby instalado sin Docker** (Debian, Ubuntu, LXC de *helper-scripts*…) | La terminal de ese equipo, con `sudo` si no eres root: `curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh \| sudo bash` |
+| 🐧 **Jellyfin/Emby instalado sin Docker** (Debian, Ubuntu, LXC de *helper-scripts*…) | La terminal de ese equipo, con `sudo` si no eres root: `curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/nebula.sh \| sudo bash` |
 
 <details>
 <summary>🐳 Uso Docker Compose o Portainer (si no sabes qué es esto, sáltalo)</summary>
@@ -276,7 +279,7 @@ El instalador lo hace todo solo:
        restart: unless-stopped
        volumes:
          - /var/run/docker.sock:/var/run/docker.sock
-       entrypoint: ["sh", "-c", "apk add -q --no-cache bash curl && curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/inject-docker.sh | bash -s -- auto --watch"]
+       entrypoint: ["sh", "-c", "apk add -q --no-cache bash curl && curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/inject-docker.sh | bash -s -- auto --watch"]
    ```
 
    > ⚠️ Los espacios importan: `nebula:` tiene que quedar **alineado** con `jellyfin:` (o con el nombre de tus otros programas).
@@ -301,7 +304,7 @@ El instalador lo hace todo solo:
        restart: unless-stopped
        volumes:
          - /var/run/docker.sock:/var/run/docker.sock
-       entrypoint: ["sh", "-c", "apk add -q --no-cache bash curl && curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/inject-docker.sh | bash -s -- auto --watch"]
+       entrypoint: ["sh", "-c", "apk add -q --no-cache bash curl && curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/inject-docker.sh | bash -s -- auto --watch"]
    ```
 
 4. Abajo del todo pulsa **Deploy the stack**.
@@ -335,7 +338,7 @@ Con tu clave de API, el instalador pega también la línea del tema en «CSS per
 1. Crea una clave: Jellyfin → *Panel de control → Claves API → ＋* · Emby → *Panel de control → Claves API → Nueva*.
 2. Pega el comando así, con tu clave (pon solo la del servidor que tengas):
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | JELLYFIN_API_KEY=tu_clave EMBY_API_KEY=tu_clave bash
+   curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/nebula.sh | JELLYFIN_API_KEY=tu_clave EMBY_API_KEY=tu_clave bash
    ```
 3. Opcional, solo Jellyfin: añade `NEBULA_OPTIONS=acento-coral,cabecera-minima` antes de `bash`.
 </details>
@@ -400,14 +403,14 @@ Se ajusta desde el **mismo cuadro de «Código CSS personalizado»**, debajo de 
 :root { --nb-hero-source: favorites; --nb-hero-unwatched: 0; }
 ```
 
-> ¿Solo quieres esconder el carrusel un tiempo, sin desinstalarlo? Pega `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/sin-carrusel.css');`
+> ¿Solo quieres esconder el carrusel un tiempo, sin desinstalarlo? Pega `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/opciones/sin-carrusel.css');`
 
 ### 🧹 Quitar el carrusel
 
 Pega en la misma terminal donde lo instalaste:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | bash -s -- --uninstall
+curl -fsSL https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@2/install/nebula.sh | bash -s -- --uninstall
 ```
 
 Quita el carrusel de todos tus Jellyfin/Emby y el contenedor o la tarea que lo vigilaba. El tema (CSS) no se toca. Si lo instalaste con **Compose**, borra además el servicio `nebula` de tu archivo. Si usaste el plugin, borra allí el script.
