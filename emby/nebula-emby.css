@@ -1,7 +1,8 @@
 /* Nebula para Emby 4.9/4.10 — https://github.com/nemesbak/jellyfin-nebula · MIT
    Tema oscuro, redondeado y con cristal, a juego con Nebula para Jellyfin. */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* Fuente Inter desde jsDelivr (el mismo sitio que sirve el tema), no desde Google: Google no ve la IP de cada usuario. (Idea: fork de bido1990) */
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css');
 
 /* ---------- Variables ---------- */
 /* Siempre oscuro: con el tema claro de Emby quedaba fondo oscuro con colores pensados para fondo blanco.
@@ -85,7 +86,7 @@
 }
 
 /* ---------- Base ---------- */
-html, body, .skinBody { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+html, body, .skinBody { font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
 /* Fondo con brillos de color directamente en <html>: en Emby el scroll va dentro de contenedores internos y la página
    nunca se desplaza, así que no hace falta capa fija (una capa fija detrás de los scrollers bloqueaba el pintado). */
 html {
@@ -266,7 +267,6 @@ html {
 .nbHero {
   position: relative; margin-top: .8em !important; height: var(--nb-hero-height, min(68vh, 640px)); min-height: 380px; margin: 0 3.3% 1.6em; border-radius: 24px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); isolation: isolate;
-  animation: nbRise .7s var(--nb-ease) backwards;
 }
 .nbHero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
 .nbHero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s ease; z-index: 1; }

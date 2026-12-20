@@ -1,5 +1,6 @@
 /* Nebula — tema para Jellyfin 12 · https://github.com/nemesbak/jellyfin-nebula · MIT */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Fuente Inter desde jsDelivr (el mismo sitio que sirve el tema), no desde Google: Google no ve la IP de cada usuario. (Idea: fork de bido1990) */
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css');
 
 :root {
   --nb-bg: #0b0b0d;
@@ -29,7 +30,7 @@ html { background: var(--nb-bg) !important; }
 body { background: transparent !important; }
 /* (sin fondo propio: el reproductor usa backgroundContainer transparente) */
 body, button, input, select, textarea, .emby-button {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 body { color: var(--nb-text); }
@@ -294,9 +295,10 @@ body { color: var(--nb-text); }
 .sliderBubble { background: var(--nb-glass) !important; backdrop-filter: blur(10px); border-radius: 10px !important; border: 1px solid var(--nb-line); }
 .skip-button, button.skip-button { border-radius: 999px !important; background: rgba(255,255,255,.92) !important; color: #000 !important; }
 
-/* Entrada suave */
-.homeSectionsContainer, .itemsContainer.vertical-wrap { animation: nbFade .4s ease backwards; }
-@keyframes nbFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Sin fundidos de entrada en el contenido: entre dos vistas Jellyfin deja la página vacía un instante y
+   cualquier fundido desde transparente se veía como un destello oscuro (el parpadeo, sobre todo en móvil).
+   Medido en Jellyfin 12.4: 53 fotogramas atenuados al navegar con fundidos, 7 sin ellos (Jellyfin sin tema: 18).
+   El movimiento queda para lo que hace el usuario: pasar por encima, pulsar, abrir menús. (Idea: fork de Mrodrigue14) */
 
 :focus-visible { outline: 2px solid rgba(255,255,255,.7) !important; outline-offset: 2px; }
 /* Movimiento reducido: animaciones casi instantáneas, NO "none" (Jellyfin espera animationend para cerrar menús y diálogos) */
@@ -481,28 +483,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 /* Si hay logo, se oculta el título en texto (queda el original pequeño debajo) */
 @media (min-width: 901px) { .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.itemName { display: none !important; } }
 
-/* ---------- Animación de entrada de la ficha ---------- */
-.itemDetailPage:not(.hide) .itemBackdrop { animation: nbZoomOut 1.2s var(--nb-ease) backwards; }
-.itemDetailPage:not(.hide) .detailLogo { animation: nbRise .7s var(--nb-ease) .15s backwards; }
-.itemDetailPage:not(.hide) .detailImageContainer { animation: nbRise .7s var(--nb-ease) .05s backwards; }
-.itemDetailPage:not(.hide) .infoWrapper { animation: nbRise .6s var(--nb-ease) .22s backwards; }
-.itemDetailPage:not(.hide) .mainDetailButtons { animation: nbRise .6s var(--nb-ease) .3s backwards; }
-.itemDetailPage:not(.hide) .detailPagePrimaryContent .detailSection > * { animation: nbRise .6s var(--nb-ease) .38s backwards; }
-.itemDetailPage:not(.hide) .detailVerticalSection { animation: nbFade .6s ease .5s backwards; }
-@keyframes nbZoomOut { from { transform: scale(1.08); opacity: .4; } to { transform: none; opacity: 1; } }
-@keyframes nbRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-/* Botones principales: aparecen uno detrás de otro */
-.itemDetailPage:not(.hide) .mainDetailButtons > .detailButton:not(.hide) { animation: nbPopIn .45s var(--nb-ease) backwards; }
-.mainDetailButtons > .detailButton:nth-child(1) { animation-delay: .32s !important; }
-.mainDetailButtons > .detailButton:nth-child(2) { animation-delay: .37s !important; }
-.mainDetailButtons > .detailButton:nth-child(3) { animation-delay: .42s !important; }
-.mainDetailButtons > .detailButton:nth-child(4) { animation-delay: .47s !important; }
-.mainDetailButtons > .detailButton:nth-child(5) { animation-delay: .52s !important; }
-.mainDetailButtons > .detailButton:nth-child(6) { animation-delay: .57s !important; }
-.mainDetailButtons > .detailButton:nth-child(7) { animation-delay: .62s !important; }
-.mainDetailButtons > .detailButton:nth-child(8) { animation-delay: .67s !important; }
-@keyframes nbPopIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 .detailButton.btnPlay { width: 3.4em !important; height: 3.4em !important; }
 
 /* ---------- Orden de la información ---------- */
@@ -612,7 +592,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
   margin-top: 10px; padding: 6px; min-width: anchor-size(width); max-width: 34em;
   background: rgba(22,22,28,.88); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid rgba(255,255,255,.1); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
-  color: var(--nb-text); font-family: 'Inter', sans-serif;
+  color: var(--nb-text); font-family: 'Inter Variable', 'Inter', sans-serif;
   opacity: 0; transform: translateY(-6px) scale(.98);
   transition: opacity .18s ease, transform .18s var(--nb-ease), overlay .18s allow-discrete, display .18s allow-discrete;
 }
@@ -635,7 +615,7 @@ select { color-scheme: dark; }
   padding: 2.5em 2.5em 1.4em !important;
 }
 .osdHeader, .skinHeader.osdHeader { background: linear-gradient(to bottom, rgba(0,0,0,.75), transparent) !important; border: 0 !important; backdrop-filter: none !important; }
-.videoOsdBottom .osdTextContainer, .osdTitle, .osdMediaInfo { font-family: 'Inter', sans-serif; }
+.videoOsdBottom .osdTextContainer, .osdTitle, .osdMediaInfo { font-family: 'Inter Variable', 'Inter', sans-serif; }
 .osdTitle, .videoOsdBottom h3 { font-size: 1.35em !important; font-weight: 700 !important; letter-spacing: -.01em; }
 .osdSecondaryMediaInfo, .osdMediaInfo, .osdPositionText, .osdDurationText, .endsAtText { color: rgba(255,255,255,.7) !important; font-variant-numeric: tabular-nums; }
 .videoOsdBottom .osdPoster img, .osdPoster .cardImageContainer { border-radius: 12px !important; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
@@ -709,7 +689,6 @@ select { color-scheme: dark; }
 .nbHero {
   position: relative; margin-top: .8em !important; height: var(--nb-hero-height, min(68vh, 640px)); min-height: 380px; margin: 0 3.3% 1.6em; border-radius: 24px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); isolation: isolate;
-  animation: nbRise .7s var(--nb-ease) backwards;
 }
 .nbHero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
 .nbHero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s ease; z-index: 1; }
@@ -846,7 +825,7 @@ select { color-scheme: dark; }
 #loginPage .manualLoginForm {
   background: rgba(22,22,28,.7); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid rgba(255,255,255,.09); border-radius: 22px; padding: 1.8em 1.8em 1.4em !important;
-  box-shadow: 0 30px 80px rgba(0,0,0,.55); animation: nbRise .6s var(--nb-ease) backwards;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
 }
 #loginPage h1, #loginPage .sectionTitle { font-weight: 700 !important; letter-spacing: -.02em; text-align: center; }
 #loginPage .inputContainer { margin-bottom: 1.1em !important; }
@@ -923,8 +902,10 @@ select { color-scheme: dark; }
 /* ---------- Búsqueda ---------- */
 .searchFields { padding-top: 1.4em !important; padding-bottom: .6em !important; }
 .searchFieldsInner { position: relative; max-width: 720px; margin: 0 auto; }
-.searchFieldsInner .searchfields-icon { position: absolute; left: .9em; z-index: 2; color: var(--nb-muted); pointer-events: none; transition: color .2s ease; }
+.searchFieldsInner .searchfields-icon { position: absolute; left: .9em; top: 50%; transform: translateY(-50%); margin: 0; z-index: 2; color: var(--nb-muted); pointer-events: none; transition: color .2s ease; }
 .searchFieldsInner .inputContainer { margin: 0 !important; }
+/* la etiqueta vacía encima del campo lo bajaba ~20px y la lupa quedaba descentrada (visto también en los forks de bido1990 y Mrodrigue14) */
+.searchFieldsInner .inputContainer > .inputLabel:empty { display: none; }
 #searchTextInput, .searchFields .emby-input {
   height: 3.2em !important; padding-left: 3em !important; font-size: 1.08em !important;
   background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important;
@@ -932,10 +913,6 @@ select { color-scheme: dark; }
 }
 #searchTextInput:focus, .searchFields .emby-input:focus { background: rgba(255,255,255,.08) !important; border-color: rgba(var(--nb-a1-rgb),.7) !important; box-shadow: 0 0 0 4px rgba(var(--nb-a1-rgb),.18), 0 10px 30px rgba(0,0,0,.35) !important; }
 .searchFieldsInner:focus-within .searchfields-icon { color: var(--nb-a2); }
-.searchResults .verticalSection { animation: nbRise .45s var(--nb-ease) backwards; }
-.searchResults .verticalSection:nth-child(2) { animation-delay: .06s; }
-.searchResults .verticalSection:nth-child(3) { animation-delay: .12s; }
-.searchResults .verticalSection:nth-child(4) { animation-delay: .18s; }
 .noItemsMessage, .searchResults .noItemsMessage { text-align: center; color: var(--nb-muted); padding: 3em 1em; font-size: 1.05em; }
 
 /* ---------- Favoritos vacío ---------- */
@@ -1017,8 +994,8 @@ select { color-scheme: dark; }
 }
 .homePage .pageTabContent[data-index="1"].is-active:not(:has(.card))::before { grid-row: 2; align-self: start; }
 .homePage .pageTabContent[data-index="1"].is-active:not(:has(.card)) { align-content: center; gap: .8em; }
-#searchTextInput, .searchFields .emby-input { padding-left: 3.6em !important; }
-.searchFieldsInner .searchfields-icon { left: 1.1em; }
+#searchTextInput, .searchFields .emby-input { padding-left: calc(1.1rem + 2.4em) !important; }
+.searchFieldsInner .searchfields-icon { left: 1.1rem; }
 
 /* Guía: borde izquierdo uniforme (programas que empezaron antes de la hora visible) */
 .programGrid.guideScroller {
@@ -1133,26 +1110,6 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .card:hover .cardImageContainer::after { content: "" !important; animation: nbShine .8s var(--nb-ease) forwards; transform: translateX(-120%); transition: none !important; }
 @keyframes nbShine { to { transform: translateX(120%); } }
 
-/* Entradas más rápidas: la navegación no espera a las animaciones.
-   Todas con fill «backwards»: al acabar no dejan transform puesto (un transform, aunque sea identidad,
-   cambia la referencia de los position:absolute/fixed de dentro → el póster de la ficha en móvil se descolocaba) */
-.homeSectionsContainer { animation: nbFade .25s ease backwards !important; }
-.itemsContainer.vertical-wrap { animation: none !important; }
-.searchResults .verticalSection { animation-duration: .25s !important; animation-delay: 0s !important; }
-.itemDetailPage:not(.hide) .itemBackdrop { animation: nbFade .45s ease backwards !important; }
-.itemDetailPage:not(.hide) .detailLogo,
-.itemDetailPage:not(.hide) .detailImageContainer,
-.itemDetailPage:not(.hide) .infoWrapper,
-.itemDetailPage:not(.hide) .mainDetailButtons,
-.itemDetailPage:not(.hide) .detailPagePrimaryContent .detailSection > * { animation-duration: .35s !important; animation-delay: 0s !important; }
-.itemDetailPage:not(.hide) .detailVerticalSection { animation: nbFade .3s ease .05s backwards !important; }
-.itemDetailPage:not(.hide) .mainDetailButtons > .detailButton:not(.hide) { animation-duration: .3s !important; }
-.mainDetailButtons > .detailButton:nth-child(n) { animation-delay: 0s !important; }
-.mainDetailButtons > .detailButton:nth-child(2) { animation-delay: .03s !important; }
-.mainDetailButtons > .detailButton:nth-child(3) { animation-delay: .06s !important; }
-.mainDetailButtons > .detailButton:nth-child(4) { animation-delay: .09s !important; }
-.mainDetailButtons > .detailButton:nth-child(n+5) { animation-delay: .12s !important; }
-.nbHero { animation-duration: .35s !important; }
 
 /* La portada no pinta las filas que están fuera de pantalla hasta acercarte */
 .homeSectionsContainer > .verticalSection:nth-child(n+4) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
