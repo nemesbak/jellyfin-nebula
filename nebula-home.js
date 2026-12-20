@@ -43,7 +43,7 @@
   function enHome() { if (/[?&]tab=[1-9]/.test(location.hash)) return false; return /^#\/home(\.html)?(\?|$)/.test(location.hash) || location.hash === '' || location.hash === '#/'; }
 
   function img(id, tipo, extra) {
-    return api().getUrl('Items/' + id + '/Images/' + tipo + (extra || ''), { quality: 90, maxWidth: tipo === 'Logo' ? 700 : 1920 });
+    return api().getUrl('Items/' + id + '/Images/' + tipo + (extra || ''), { quality: 90, maxWidth: tipo === 'Logo' ? 700 : (window.innerWidth <= 800 ? 1280 : 1920) });
   }
 
   function bibliotecas(c, uid) {
@@ -63,27 +63,34 @@
     var a = api(), uid = a.getCurrentUserId(), key = uid + JSON.stringify(c);
     if (cache && cacheKey === key && Date.now() - cacheAt < 10 * 60 * 1000) return Promise.resolve(cache);
     var orden = { recent: 'DateCreated', toprated: 'CommunityRating', random: 'Random', favorites: 'Random' }[c.source] || 'DateCreated';
+    var desde = c.source === 'recent' && c.days > 0 ? Date.now() - c.days * 864e5 : 0;
     return bibliotecas(c, uid).then(function (libs) {
       return Promise.all(libs.map(function (lib) {
         var q = {
           Recursive: true, IncludeItemTypes: c.types, ImageTypes: c.logo ? 'Backdrop,Logo' : 'Backdrop',
-          Fields: 'Overview,Genres,ProductionYear,CommunityRating,OfficialRating,RunTimeTicks,ChildCount,ImageTags,BackdropImageTags,UserData',
-          HasOverview: true, Limit: c.source === 'toprated' ? 150 : 40, SortBy: orden, SortOrder: 'Descending'
+          Fields: 'ProviderIds,Overview,Genres,ProductionYear,CommunityRating,CriticRating,OfficialRating,RunTimeTicks,DateCreated,ChildCount,ImageTags,BackdropImageTags,UserData',
+          HasOverview: true, Limit: c.source === 'toprated' ? 150 : 60, SortBy: orden, SortOrder: 'Descending'
         };
         if (c.unwatched) q.IsPlayed = false;
         if (c.source === 'favorites') q.IsFavorite = true;
-        if (c.source === 'recent' && c.days > 0) q.MinDateLastSaved = new Date(Date.now() - c.days * 864e5).toISOString();
         if (lib) q.ParentId = lib;
         return a.getJSON(a.getUrl('Users/' + uid + '/Items', q)).then(function (r) { return r.Items || []; });
       }));
     }).then(function (listas) {
       var items = [].concat.apply([], listas).filter(function (i) {
+        if (desde && i.DateCreated && Date.parse(i.DateCreated) < desde) return false;
         return i.BackdropImageTags && i.BackdropImageTags.length && (!c.logo || (i.ImageTags && i.ImageTags.Logo));
       });
       // recent: mezcla priorizando nota alta; toprated: por nota; random/favorites: al azar
       if (c.source === 'toprated') items.sort(function (x, y) { return nota(y) - nota(x); });
-      else if (c.source === 'recent') items.sort(function (x, y) { return (y.CommunityRating || 0) - (x.CommunityRating || 0) + (Math.random() - .5) * 3; });
+      else if (c.source === 'recent') { items.forEach(function (i) { i._p = (i.CommunityRating || 0) + Math.random() * 3; }); items.sort(function (x, y) { return y._p - x._p; }); }
       else items.sort(function () { return Math.random() - .5; });
+      // el mismo título en dos bibliotecas (HD y 4K) sale una sola vez
+      var vistos = {};
+      items = items.filter(function (i) {
+        var pid = i.ProviderIds || {}, k = i.Type + '|' + (pid.Tmdb || pid.tmdb || i.Name + '|' + i.ProductionYear);
+        return vistos[k] ? false : (vistos[k] = true);
+      });
       cache = items.slice(0, Math.max(1, c.count)); cacheKey = key; cacheAt = Date.now();
       return cache;
     });
@@ -104,10 +111,10 @@
         var gen = (c.genres ? i.Genres || [] : []).slice(0, 3).map(function (g) { return '<span class="nbHero-chip">' + esc(g) + '</span>'; }).join('');
         var url = '#/details?id=' + i.Id + '&serverId=' + sid;
         return '<article class="nbHero-slide' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '">' +
-          '<div class="nbHero-bg" style="background-image:url(\'' + img(i.Id, 'Backdrop', '/0') + '\')"></div>' +
+          '<div class="nbHero-bg" data-bg="' + esc(img(i.Id, 'Backdrop', '/0')) + '"></div>' +
           '<div class="nbHero-shade"></div>' +
           '<div class="nbHero-body">' +
-            (i.ImageTags && i.ImageTags.Logo ? '<img class="nbHero-logo" alt="' + esc(i.Name) + '" src="' + img(i.Id, 'Logo') + '">' : '<h2 class="nbHero-title">' + esc(i.Name) + '</h2>') +
+            (i.ImageTags && i.ImageTags.Logo ? '<img class="nbHero-logo" alt="' + esc(i.Name) + '" data-src="' + esc(img(i.Id, 'Logo')) + '">' : '<h2 class="nbHero-title">' + esc(i.Name) + '</h2>') +
             '<div class="nbHero-meta">' + meta + '</div>' +
             '<div class="nbHero-genres">' + gen + '</div>' +
             (c.overview ? '<p class="nbHero-overview">' + esc(i.Overview) + '</p>' : '') +
@@ -117,32 +124,43 @@
             '</div>') +
           '</div></article>';
       }).join('') + '</div>' +
-      '<button class="nbHero-nav nbHero-prev" aria-label="Anterior"><span class="material-icons">chevron_left</span></button>' +
-      '<button class="nbHero-nav nbHero-next" aria-label="Siguiente"><span class="material-icons">chevron_right</span></button>' +
-      '<div class="nbHero-dots">' + items.map(function (_, n) { return '<button class="nbHero-dot' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '" aria-label="Ir a ' + (n + 1) + '"><i></i></button>'; }).join('') + '</div>';
+      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-prev" aria-label="Anterior"><span class="material-icons">chevron_left</span></button>' +
+      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-next" aria-label="Siguiente"><span class="material-icons">chevron_right</span></button>' +
+      '<div class="nbHero-dots">' + items.map(function (_, n) { return '<button type="button" tabindex="-1" class="nbHero-dot' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '" aria-label="Ir a ' + (n + 1) + '"><i></i></button>'; }).join('') + '</div>';
 
     var actual = 0, timer = null, slides = el.querySelectorAll('.nbHero-slide'), dots = el.querySelectorAll('.nbHero-dot');
+    // las imágenes se piden al llegar a cada título (y la del siguiente), no todas de golpe
+    function pedir(n) {
+      var s = slides[(n + slides.length) % slides.length], bg = s.querySelector('[data-bg]'), lg = s.querySelector('[data-src]');
+      if (bg) { bg.style.backgroundImage = 'url("' + bg.getAttribute('data-bg') + '")'; bg.removeAttribute('data-bg'); }
+      if (lg) { lg.src = lg.getAttribute('data-src'); lg.removeAttribute('data-src'); }
+    }
     function ir(n) {
       n = (n + slides.length) % slides.length;
       slides[actual].classList.remove('is-active'); dots[actual].classList.remove('is-active');
-      actual = n;
+      actual = n; pedir(n); pedir(n + 1);
       slides[actual].classList.add('is-active');
       dots[actual].classList.remove('is-active'); void dots[actual].offsetWidth; dots[actual].classList.add('is-active');
     }
     var INTERVALO = c.interval * 1000;
     if (!INTERVALO) el.classList.add('is-static');
-    function play() { stop(); if (!INTERVALO) return; timer = setInterval(function () { if (!document.hidden && document.body.contains(el)) ir(actual + 1); else if (!document.body.contains(el)) stop(); }, INTERVALO); el.classList.remove('is-paused'); }
+    function play() { stop(); if (!INTERVALO) return; timer = setInterval(function () { if (!document.body.contains(el)) stop(); else if (!document.hidden && el.offsetParent) ir(actual + 1); }, INTERVALO);
+      el.classList.remove('is-paused'); dots[actual].classList.remove('is-active'); void dots[actual].offsetWidth; dots[actual].classList.add('is-active'); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
     el.querySelector('.nbHero-prev').onclick = function () { ir(actual - 1); play(); };
     el.querySelector('.nbHero-next').onclick = function () { ir(actual + 1); play(); };
     dots.forEach(function (d) { d.onclick = function () { ir(+d.dataset.i); play(); }; });
-    el.addEventListener('mouseenter', function () { stop(); el.classList.add('is-paused'); });
-    el.addEventListener('mouseleave', play);
+    function pausa() { stop(); el.classList.add('is-paused'); }
+    // en táctil el navegador simula «mouseenter» al tocar y el carrusel se quedaba parado: solo con ratón de verdad
+    if (window.matchMedia && matchMedia('(hover: hover)').matches) { el.addEventListener('mouseenter', pausa); el.addEventListener('mouseleave', play); }
+    // con mando o teclado no se cambia de título mientras el foco está en sus botones
+    el.addEventListener('focusin', pausa); el.addEventListener('focusout', play);
     var x0 = null;
     el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     el.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { ir(actual + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
     if (c.play) el.querySelectorAll('[data-play]').forEach(function (b) { b.addEventListener('click', function () { try { sessionStorage.setItem('nbAutoplay', b.dataset.play); } catch (e) {} }); });
     el.style.setProperty('--nb-int', INTERVALO + 'ms');
+    pedir(0); pedir(1);
     play();
     return el;
   }

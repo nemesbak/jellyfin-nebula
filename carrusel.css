@@ -1,0 +1,64 @@
+/* Nebula: SOLO el carrusel de la portada, sin tema. Vale para Jellyfin y Emby.
+   Todas las reglas empiezan por .nbHero: no toca nada más de la interfaz. */
+.nbHero {
+  --nb-ease: cubic-bezier(.2,.8,.2,1);
+  position: relative; box-sizing: border-box; isolation: isolate; overflow: hidden;
+  height: var(--nb-hero-height, min(62vh, 580px)); min-height: 340px;
+  margin: .8em 3.3% 1.6em; border-radius: 14px; background: #0b0b0d; color: #fff;
+}
+.nbHero *, .nbHero *::before { box-sizing: border-box; }
+.nbHero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.nbHero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .7s ease; z-index: 1; }
+.nbHero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 25%; }
+.nbHero-shade { position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11,11,13,.9) 0%, rgba(11,11,13,.6) 32%, rgba(11,11,13,.1) 65%, transparent 100%),
+    linear-gradient(0deg, rgba(11,11,13,.8) 0%, transparent 40%); }
+.nbHero-body { position: absolute; left: 4%; bottom: 11%; width: min(46%, 600px); z-index: 2; }
+.nbHero-title { margin: 0 0 .5em; font-size: clamp(1.8em, 4vw, 3.2em); font-weight: 700; line-height: 1.05; color: #fff; }
+.nbHero-logo { display: block; max-width: min(100%, 440px); max-height: 20vh; width: auto; margin: 0 0 1.1em; object-fit: contain; object-position: left bottom;
+  filter: drop-shadow(0 2px 12px rgba(0,0,0,.6)); }
+.nbHero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1em; font-size: .95em; color: #e2e2e8; font-weight: 500; }
+.nbHero-star { color: #fbbf24; font-weight: 600; }
+.nbHero-genres { display: flex; flex-wrap: wrap; margin: .4em 0 .9em; font-size: .9em; color: #b9b9c4; }
+.nbHero-chip + .nbHero-chip::before { content: ","; margin-right: .35em; }
+.nbHero-overview { margin: 0 0 1.3em; color: #d2d2da; line-height: 1.55; font-size: .95em;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.nbHero-actions { display: flex; gap: .7em; flex-wrap: wrap; }
+.nbHero-btn { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding: .6em 1.3em .6em 1em; border-radius: 8px; font-weight: 600;
+  color: #fff !important; text-decoration: none !important; background: rgba(70,70,80,.75); transition: background .15s ease; }
+.nbHero-btn:hover { background: rgba(95,95,106,.85); }
+.nbHero-btn--main { background: #fff; color: #0b0b0d !important; }
+.nbHero-btn--main:hover { background: #dcdce2; }
+.nbHero-btn .material-icons, .nbHero-ico { font-size: 1.4em; line-height: 1; }
+.nbHero-btn:focus-visible, .nbHero-nav:focus-visible, .nbHero-dot:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.nbHero-nav { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin: -22px 0 0; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(20,20,26,.7); color: #fff; cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity .2s ease, background .15s ease; }
+.nbHero:hover .nbHero-nav, .nbHero-nav:focus-visible { opacity: 1; }
+.nbHero-nav:hover { background: rgba(60,60,70,.9); }
+.nbHero-prev { left: 12px; }
+.nbHero-next { right: 12px; }
+/* botón de 24px de alto para acertar con el dedo; la raya visible mide 4px */
+.nbHero-dots { position: absolute; right: 4%; bottom: 6%; z-index: 3; display: flex; gap: 6px; }
+.nbHero-dot { position: relative; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: width .3s var(--nb-ease); }
+.nbHero-dot::before, .nbHero-dot i { content: ""; position: absolute; left: 0; top: 10px; height: 4px; border-radius: 4px; }
+.nbHero-dot::before { width: 100%; background: rgba(255,255,255,.35); }
+.nbHero-dot i { width: 0; background: #fff; }
+.nbHero-dot:hover::before { background: rgba(255,255,255,.6); }
+.nbHero-dot.is-active { width: 44px; }
+.nbHero-dot.is-active i { animation: nbDot var(--nb-int, 8s) linear forwards; }
+.nbHero.is-paused .nbHero-dot.is-active i { animation-play-state: paused; }
+.nbHero.is-static .nbHero-dot.is-active i { animation: none; width: 100%; }
+@keyframes nbDot { to { width: 100%; } }
+@media (max-width: 800px) {
+  .nbHero { height: var(--nb-hero-height-mobile, 58vh); margin: .6em 4% 1.2em; }
+  .nbHero-body { left: 6%; right: 6%; width: auto; bottom: 48px; }
+  .nbHero-shade { background: linear-gradient(0deg, rgba(11,11,13,.95) 15%, rgba(11,11,13,.45) 60%, transparent); }
+  .nbHero-overview { -webkit-line-clamp: 2; font-size: .9em; }
+  .nbHero-logo { max-width: 75%; max-height: 13vh; }
+  .nbHero-nav { display: none; }
+  .nbHero-dots { left: 0; right: 0; justify-content: center; bottom: 12px; }
+}
+@media (max-height: 500px) { .nbHero { height: 85vh; min-height: 260px; } .nbHero-overview, .nbHero-genres { display: none; } .nbHero-meta { margin-bottom: .9em; } }
+@media (prefers-reduced-motion: reduce) { .nbHero-slide, .nbHero-slide.is-active, .nbHero-dot { transition: none; } }
+.view-home-home .sections > .nbHero--emby { margin: .4em var(--nb-hero-side, 3.3%) 1.4em; }
