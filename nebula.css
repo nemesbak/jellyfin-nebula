@@ -259,10 +259,8 @@ body { color: var(--nb-text); }
 .MuiDivider-root { border-color: var(--nb-line) !important; }
 .MuiListItemIcon-root { color: var(--nb-muted) !important; }
 
-/* Diálogos con animación */
+/* Diálogos: sin tocar su animación (Jellyfin espera a que termine para cerrarlos) */
 .dialog, .formDialog { border-radius: 20px !important; box-shadow: 0 30px 80px rgba(0,0,0,.7) !important; }
-.dialog.opened { animation: nbPop .28s var(--nb-ease); }
-@keyframes nbPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: none; } }
 .dialogBackdropOpened { background: rgba(0,0,0,.55) !important; backdrop-filter: blur(6px); }
 
 /* Listas */
@@ -291,7 +289,7 @@ body { color: var(--nb-text); }
 
 :focus-visible { outline: 2px solid rgba(255,255,255,.7) !important; outline-offset: 2px; }
 /* Movimiento reducido: animaciones casi instantáneas, NO "none" (Jellyfin espera animationend para cerrar menús y diálogos) */
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { *:not(.dialog), *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 @media (max-width: 600px) { :root { --nb-radius: 12px; } }
 .cardOverlayFab-primary { background: rgba(255,255,255,.92) !important; color: #000 !important; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 .cardOverlayContainer { background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,.08) 60%) !important; }

@@ -1,5 +1,6 @@
 /* Nebula — carrusel destacado en la portada de Jellyfin.
-   Se carga desde index.html (ver install/inject-docker.sh). Solo lee la API con la sesión del usuario. */
+   Se carga desde index.html (ver install/inject-docker.sh). Solo lee la API con la sesión del usuario.
+   SOLO carrusel: el tema es CSS puro; aquí no se tocan menús, diálogos, panel ni ajustes del usuario. */
 (function () {
   'use strict';
   /* La app de Jellyfin para iOS (WKWebView) puede entrar en un bucle de recargas con el carrusel: en iOS no se carga. */
@@ -17,7 +18,8 @@
     logo: 1,                  // 1 = solo títulos con logo; 0 = también sin logo (muestra el nombre)
     overview: 1, genres: 1, rating: 1,
     buttons: 1,               // botones «Ver ahora» / «Más info»
-    play: 1                   // 1 = «Ver ahora» reproduce directamente
+    play: 1,                  // 1 = «Ver ahora» reproduce directamente
+    skip: ''                  // ids de usuario sin carrusel, separados por coma
   };
   var cache = null, cacheKey = null, cacheAt = 0;
 
@@ -32,6 +34,12 @@
   }
 
   function api() { return window.ApiClient; }
+  // Sin carrusel: usuarios de --nb-hero-skip y quien desactivó el CSS del servidor en sus ajustes (saldría sin estilos)
+  function excluido(c) {
+    var uid = api().getCurrentUserId(), limpio = function (x) { return String(x).replace(/[-\s]/g, '').toLowerCase(); };
+    try { if (localStorage.getItem(uid + '-disableCustomCss') === 'true') return true; } catch (e) {}
+    return c.skip.split(',').map(limpio).indexOf(limpio(uid)) >= 0;
+  }
   function enHome() { if (/[?&]tab=[1-9]/.test(location.hash)) return false; return /^#\/home(\.html)?(\?|$)/.test(location.hash) || location.hash === '' || location.hash === '#/'; }
 
   function img(id, tipo, extra) {
@@ -139,14 +147,15 @@
     return el;
   }
 
-  var montando = false;
+  var montando = false, fuera = null;   // fuera: usuario ya comprobado como excluido
   function montar() {
     if (!enHome() || !api() || !api().getCurrentUserId || !api().getCurrentUserId()) return;
     var page = document.querySelector('.homePage:not(.hide)');
     var cont = page && page.querySelector('.homeSectionsContainer');
-    if (!cont || page.querySelector('.nbHero') || montando) return;
+    if (!cont || page.querySelector('.nbHero') || montando || fuera === api().getCurrentUserId()) return;
     var c = cfg();
     if (c.count <= 0) return;
+    if (excluido(c)) { fuera = api().getCurrentUserId(); return; }
     montando = true;
     cargar(c).then(function (items) {
       montando = false;
@@ -165,48 +174,11 @@
     setTimeout(function () { b.click(); }, 350);
   }
 
-  // El panel de administración de la 12.x no aplica el CSS personalizado: se lo ponemos nosotros
-  var cssPedido = false;
-  function cssPanel() {
-    if (!/^#\/dashboard|^#\/(users|libraries|plugins|tasks|devices|activity|logs|playback|networking|branding|apikeys|livetv\/)/i.test(location.hash.replace('#!', '#'))) return;
-    if (cssPedido || document.getElementById('nbPanelCss')) return;
-    var hay = Array.prototype.some.call(document.querySelectorAll('style'), function (s) { return s.id !== 'nbPanelCss' && s.textContent.indexOf('Nebula') >= 0; });
-    if (hay) return;
-    cssPedido = true;
-    fetch(api().getUrl('Branding/Css')).then(function (r) { return r.text(); }).then(function (t) {
-      var st = document.createElement('style'); st.id = 'nbPanelCss'; st.textContent = t; document.head.appendChild(st);
-    }).catch(function () { cssPedido = false; });
-  }
-
-  // Red de seguridad: Jellyfin cierra menús y diálogos al terminar su animación de salida («animationend»).
-  // Si esa animación no llega a terminar (movimiento reducido, ahorro de energía, otro CSS…), el menú
-  // se quedaba abierto tapando todo. Si medio segundo después de empezar a cerrarse sigue ahí, lo rematamos.
-  document.addEventListener('closing', function (e) {
-    var d = e.target;
-    if (!d || !d.classList || !d.classList.contains('dialog')) return;
-    setTimeout(function () {
-      if (d.isConnected && !d.classList.contains('hide')) d.dispatchEvent(new Event('animationend'));
-    }, 500);
-  }, true);
-
-  // Fallo de Jellyfin 12: los menús nuevos (MUI: «Más», usuario, panel…) no se cierran con el botón Atrás.
-  // Al navegar se cambiaba de página pero el menú seguía montado con una capa invisible que bloqueaba todos
-  // los toques (muy típico con el Atrás de Android). Al cambiar de página, los cerramos como si se tocara fuera.
-  function cerrarMenusMui() {
-    Array.prototype.forEach.call(document.querySelectorAll('.MuiModal-root:not(.MuiModal-hidden)'), function (m) {
-      var b = m.querySelector('.MuiBackdrop-root');
-      if (!b) return;
-      ['mousedown', 'mouseup', 'click'].forEach(function (t) { b.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true })); });
-    });
-  }
-  window.addEventListener('popstate', function () { setTimeout(cerrarMenusMui, 0); });
-  window.addEventListener('hashchange', function () { setTimeout(cerrarMenusMui, 0); });
-
   var pend = false;
   new MutationObserver(function () {
     if (pend) return; pend = true;
     // en segundo plano no hay fotogramas (rAF congelado): usamos un temporizador
-    (document.hidden ? function (f) { setTimeout(f, 50); } : requestAnimationFrame)(function () { pend = false; cssPanel(); if (enHome()) montar(); else autoplay(); });
+    (document.hidden ? function (f) { setTimeout(f, 50); } : requestAnimationFrame)(function () { pend = false; if (enHome()) montar(); else autoplay(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('hashchange', function () { cssPanel(); montar(); });
+  window.addEventListener('hashchange', montar);
 })();

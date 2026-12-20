@@ -42,7 +42,7 @@ Glass effect · violet → cyan gradient · smooth animations · featured carous
 | 🎬 **Movie page** | Logo instead of title, animated entrance, custom audio/subtitle dropdowns, circular cast photos |
 | 📺 **Episodes** | Cards with a play button on hover and a watched badge |
 | ▶️ **Player** | Gradient pause button, glowing progress bar, glass "skip intro" |
-| 🔐 **Everything else** | Login, search, TV guide, favorites and admin dashboard to match |
+| 🔐 **Everything else** | Login, search, TV guide and favorites to match |
 | 📱 **Mobile** | Adapted to narrow screens |
 
 ---
@@ -231,7 +231,7 @@ The carousel is the **big image on the home page** that rotates on its own: rece
 
 ![With and without carousel](screenshots/opcion-carrusel.jpg)
 
-> 🤔 **Why is it separate?** Jellyfin only allows CSS (colors and shapes). The carousel is a small program (JavaScript), and adding it requires giving Jellyfin permission once. As a bonus, it also applies the theme to the **admin dashboard**, which ignores custom CSS in Jellyfin 12.
+> 🤔 **Why is it separate?** Jellyfin only allows CSS (colors and shapes). The carousel is a small program (JavaScript), and adding it requires giving Jellyfin permission once. It only adds the carousel and touches nothing else.
 
 ### ⚡ Install: one command
 
@@ -382,6 +382,7 @@ Configured from the **same "Custom CSS code" box**, below the theme lines. Only 
 | `--nb-hero-overview` / `-genres` / `-rating` | Show overview / genres / rating (`1` yes, `0` no) | `1` |
 | `--nb-hero-buttons` | "Play now" and "More info" buttons | `1` |
 | `--nb-hero-play` | `1` = "Play now" starts playback · `0` = just opens the item page | `1` |
+| `--nb-hero-skip` | User ids **without** the carousel, comma-separated (Jellyfin only) | *(empty)* |
 | `--nb-hero-height` | Height on desktop | `min(68vh, 640px)` |
 | `--nb-hero-height-mobile` | Height on mobile | `62vh` |
 

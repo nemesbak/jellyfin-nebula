@@ -42,7 +42,7 @@ Efecto cristal · degradado violeta → cian · animaciones suaves · carrusel d
 | 🎬 **Ficha de película** | Logo en vez de título, entrada animada, audio y subtítulos con desplegable propio, reparto en círculos |
 | 📺 **Episodios** | Tarjetas con «play» al pasar el ratón y marca de visto |
 | ▶️ **Reproductor** | Botón de pausa con degradado, barra de progreso que brilla, «saltar intro» de cristal |
-| 🔐 **Resto** | Login, búsqueda, guía de TV, favoritos y panel de administración a juego |
+| 🔐 **Resto** | Login, búsqueda, guía de TV y favoritos a juego |
 | 📱 **Móvil** | Adaptado a pantallas estrechas |
 
 ---
@@ -229,7 +229,7 @@ El carrusel es la **imagen grande de la portada** que va pasando sola: títulos 
 
 ![Con y sin carrusel](screenshots/opcion-carrusel.jpg)
 
-> 🤔 **¿Por qué es aparte?** Jellyfin solo deja poner CSS (colores y formas). El carrusel es un pequeño programa (JavaScript), y para añadirlo hay que darle permiso a Jellyfin una vez. De paso, también aplica el tema al **panel de administración**, que en Jellyfin 12 ignora el CSS personalizado.
+> 🤔 **¿Por qué es aparte?** Jellyfin solo deja poner CSS (colores y formas). El carrusel es un pequeño programa (JavaScript), y para añadirlo hay que darle permiso a Jellyfin una vez. Solo añade el carrusel: no toca nada más.
 
 ### ⚡ Instalación: un solo comando
 
@@ -378,6 +378,7 @@ Se ajusta desde el **mismo cuadro de «Código CSS personalizado»**, debajo de 
 | `--nb-hero-overview` / `-genres` / `-rating` | Mostrar sinopsis / géneros / nota (`1` sí, `0` no) | `1` |
 | `--nb-hero-buttons` | Botones «Ver ahora» y «Más info» | `1` |
 | `--nb-hero-play` | `1` = «Ver ahora» reproduce · `0` = solo abre la ficha | `1` |
+| `--nb-hero-skip` | Ids de usuario **sin** carrusel, separados por coma (solo Jellyfin) | *(vacío)* |
 | `--nb-hero-height` | Alto en ordenador | `min(68vh, 640px)` |
 | `--nb-hero-height-mobile` | Alto en móvil | `62vh` |
 
