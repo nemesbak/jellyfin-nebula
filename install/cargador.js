@@ -1,5 +1,6 @@
-/* Nebula — cargador del carrusel para el plugin «JavaScript Injector» (o cualquier inyector).
-   Pega estas líneas tal cual: siempre carga la última versión del repo. */
+/* Nebula — carousel loader for the JavaScript Injector plugin (or any other injector).
+   This loader fetches the original upstream carousel. To use the local English carousel,
+   paste the contents of nebula-home.js into the plugin instead. */
 (function () {
   if (document.getElementById('nebulaHeroJs')) return;
   var s = document.createElement('script');

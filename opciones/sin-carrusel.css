@@ -1,2 +1,2 @@
-/* Oculta el carrusel destacado de la portada (si instalaste nebula-home.js). */
+/* Hide the featured carousel on the home page (if you've installed nebula-home.js). */
 .nbHero { display: none !important; }

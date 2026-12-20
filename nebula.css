@@ -1,4 +1,4 @@
-/* Nebula — tema para Jellyfin 12 · https://github.com/nemesbak/jellyfin-nebula · MIT */
+/* Nebula — theme for Jellyfin 12 · https://github.com/nemesbak/jellyfin-nebula · MIT */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
@@ -10,13 +10,13 @@
   --nb-muted: #8b8b96;
   --nb-accent: #e8e8ec;
   --nb-radius: 10px;
-  --nb-on-accent: #fff;      /* color del texto/iconos sobre el acento (oscúrecelo si usas un acento claro) */
+  --nb-on-accent: #fff;      /* text and icon color on the accent background (darken it if you use a light accent) */
 }
 
 /* Base */
 html { background: var(--nb-bg) !important; }
 body { background: transparent !important; }
-/* (sin fondo propio: el reproductor usa backgroundContainer transparente) */
+/* (no background of its own: the player uses the transparent backgroundContainer) */
 body, button, input, select, textarea, .emby-button {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
   -webkit-font-smoothing: antialiased;
@@ -24,7 +24,7 @@ body, button, input, select, textarea, .emby-button {
 body { color: var(--nb-text); }
 .backgroundContainer.withBackdrop { background: linear-gradient(to bottom, rgba(11,11,13,.15), rgba(11,11,13,.8) 55%, var(--nb-bg)) !important; }
 
-/* Cabecera translúcida */
+/* Translucent header */
 .skinHeader, .skinHeader-withBackground {
   background: rgba(11,11,13,.72) !important;
   backdrop-filter: blur(18px) saturate(140%);
@@ -37,7 +37,7 @@ body { color: var(--nb-text); }
 .headerTabs .emby-tab-button:hover { color: var(--nb-text) !important; }
 .emby-tab-button-active { border-bottom: 2px solid var(--nb-accent) !important; }
 
-/* Títulos de sección */
+/* Section titles */
 .sectionTitle, .sectionTitle-cards, h2.sectionTitle {
   font-weight: 600 !important;
   font-size: 1.15em !important;
@@ -46,7 +46,7 @@ body { color: var(--nb-text); }
 }
 .sectionTitleTextButton .material-icons, .sectionTitle .material-icons { color: var(--nb-muted); }
 
-/* Tarjetas */
+/* Cards */
 .cardBox, .cardScalable, .cardImageContainer, .cardContent, .cardPadder, .cardOverlayContainer {
   border-radius: var(--nb-radius) !important;
 }
@@ -67,7 +67,7 @@ body { color: var(--nb-text); }
 .itemProgressBarForeground { background: var(--nb-accent) !important; }
 .itemProgressBar { background: rgba(255,255,255,.15) !important; border-radius: 2px; }
 
-/* Botones */
+/* Buttons */
 .raised, .emby-button.raised, .button-submit {
   border-radius: 999px !important;
   box-shadow: none !important;
@@ -78,7 +78,7 @@ body { color: var(--nb-text); }
 .paper-icon-button-light:hover:not(:disabled) { background: rgba(255,255,255,.08) !important; color: var(--nb-text); }
 .paper-icon-button-light { border-radius: 50%; }
 
-/* Detalle del ítem */
+/* Item details */
 .detailPagePrimaryContainer, .detailPageSecondaryContainer { background: transparent !important; }
 .layout-desktop .detailRibbon { background: linear-gradient(to bottom, transparent, var(--nb-bg) 85%) !important; }
 .itemName, .parentName { font-weight: 700 !important; letter-spacing: -.02em; }
@@ -89,7 +89,7 @@ body { color: var(--nb-text); }
 .mediaInfoItem, .itemMiscInfo { color: var(--nb-muted); }
 .mediaInfoOfficialRating, .mediaInfoText { border: 1px solid var(--nb-line) !important; border-radius: 4px; }
 
-/* Menú lateral y diálogos */
+/* Side menu and dialogs */
 .mainDrawer, .drawer-open .mainDrawer, .dialog, .actionSheet, .formDialog, .dialogContainer .dialog {
   background: var(--nb-surface) !important;
   border: 1px solid var(--nb-line);
@@ -102,7 +102,7 @@ body { color: var(--nb-text); }
 .formDialogHeader, .formDialogFooter { background: var(--nb-surface) !important; border-color: var(--nb-line) !important; }
 .actionSheetMenuItem:hover, .listItem:hover { background: rgba(255,255,255,.05) !important; }
 
-/* Formularios */
+/* Forms */
 .emby-input, .emby-select, .emby-textarea, .emby-select-withcolor {
   background: var(--nb-surface-2) !important;
   border: 1px solid var(--nb-line) !important;
@@ -120,7 +120,7 @@ body { color: var(--nb-text); }
 }
 #loginPage .cardBox { background: var(--nb-surface) !important; }
 
-/* Reproductor */
+/* Player */
 .osdHeader { background: linear-gradient(to bottom, rgba(0,0,0,.7), transparent) !important; }
 .videoOsdBottom { background: linear-gradient(to top, rgba(0,0,0,.8), transparent) !important; }
 .mdl-slider::-webkit-slider-thumb { background: var(--nb-accent) !important; }
@@ -134,10 +134,10 @@ body { color: var(--nb-text); }
 ::-webkit-scrollbar-track { background: transparent; }
 * { scrollbar-color: rgba(255,255,255,.14) transparent; scrollbar-width: thin; }
 
-/* Selección */
+/* Selection */
 ::selection { background: rgba(255,255,255,.2); }
 
-/* Acentos fuera del azul por defecto */
+/* Accents other than the default blue */
 .headerTabs .emby-tab-button-active, .headerButton.headerSectionItem-active, .navMenuOption-selected .navMenuOptionIcon,
 .emby-tab-button-active, a.button-link, .button-link { color: var(--nb-text) !important; }
 .headerSectionItem-active, .headerButton.selected { color: var(--nb-text) !important; opacity: 1; }
@@ -146,7 +146,7 @@ body { color: var(--nb-text); }
 .emby-select-withcolor { background-image: none; }
 .detailLogo { filter: drop-shadow(0 2px 12px rgba(0,0,0,.6)); }
 
-/* Cabecera 12.x (MUI) */
+/* 12.x header (MUI) */
 .MuiAppBar-root .MuiButton-root { border-radius: 999px !important; text-transform: none !important; color: var(--nb-muted) !important; font-weight: 500 !important; }
 .MuiAppBar-root .MuiButton-root:hover { color: var(--nb-text) !important; background: rgba(255,255,255,.06) !important; }
 .MuiAppBar-root .MuiButton-textPrimary { color: var(--nb-text) !important; background: rgba(255,255,255,.09) !important; }
@@ -161,21 +161,21 @@ body { color: var(--nb-text); }
 .MuiMenuItem-root.Mui-selected { background: rgba(255,255,255,.08) !important; color: var(--nb-text) !important; }
 .MuiTouchRipple-root { color: rgba(255,255,255,.4); }
 .MuiChip-root { border-radius: 999px !important; background: var(--nb-surface-2) !important; }
-/* Tarjetas sin imagen */
+/* Cards without images */
 [class*="defaultCardBackground"] { background-color: var(--nb-surface-2) !important; }
 [class*="defaultCardBackground"] .cardImageIcon, .cardImageIcon { color: rgba(255,255,255,.18) !important; }
-/* Índice alfabético */
+/* Alphabetical index */
 .alphaPickerButton { color: var(--nb-muted) !important; border-radius: 6px; }
 .alphaPickerButton-selected, .alphaPickerButton:hover { color: #000 !important; background: var(--nb-accent) !important; }
 .MuiAppBar-root .MuiButton-root:has(img), .MuiAppBar-root a[href="#/home"] { color: var(--nb-text) !important; background: transparent !important; font-weight: 600 !important; }
 
-/* ====================== v2: redondeado + efectos ====================== */
+/* ====================== v2: rounded corners + effects ====================== */
 :root { --nb-radius: 16px; --nb-ease: cubic-bezier(.2,.8,.2,1); --nb-glass: rgba(28,28,34,.62); }
 
-/* Iconos más finos */
+/* Thinner icons */
 .material-icons { font-variation-settings: 'FILL' 0, 'wght' 300; }
 
-/* Tarjetas: más redondas, zoom suave, borde de luz */
+/* Cards: rounder corners, subtle zoom, glowing border */
 .cardScalable { border-radius: var(--nb-radius) !important; transition: transform .35s var(--nb-ease), box-shadow .35s var(--nb-ease) !important; }
 .cardImageContainer { transition: transform .6s var(--nb-ease), filter .35s ease !important; }
 .card:hover .cardImageContainer { transform: scale(1.045); filter: brightness(1.06); }
@@ -183,7 +183,7 @@ body { color: var(--nb-text); }
 .cardScalable::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); pointer-events: none; }
 .card:hover .cardText:first-child { color: #fff; }
 
-/* Botones sobre la tarjeta en cristal */
+/* Glass buttons over the card */
 .cardOverlayButton, .cardOverlayFab-primary {
   background: var(--nb-glass) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-radius: 50% !important; border: 1px solid rgba(255,255,255,.12) !important;
@@ -191,21 +191,21 @@ body { color: var(--nb-text); }
 }
 .cardOverlayButton:hover, .cardOverlayFab-primary:hover { transform: scale(1.1); background: rgba(255,255,255,.92) !important; color: #000 !important; }
 
-/* Indicadores como chips */
+/* Chip-style indicators */
 .playedIndicator, .countIndicator { background: rgba(255,255,255,.92) !important; color: #000 !important; box-shadow: 0 2px 8px rgba(0,0,0,.4); border-radius: 999px !important; }
 
-/* Progreso fino */
+/* Thin progress bars */
 .itemProgressBar { height: 4px !important; border-radius: 99px !important; overflow: hidden; background: rgba(255,255,255,.18) !important; }
 .itemProgressBarForeground { border-radius: 99px; }
 
-/* Botones de icono */
+/* Icon buttons */
 .paper-icon-button-light, .headerButton, .detailButton, .MuiIconButton-root {
   border-radius: 50% !important; transition: background .2s ease, transform .2s var(--nb-ease), color .2s ease !important;
 }
 .paper-icon-button-light:hover, .headerButton:hover, .MuiIconButton-root:hover { background: rgba(255,255,255,.08) !important; }
 .paper-icon-button-light:active, .detailButton:active, .MuiIconButton-root:active { transform: scale(.92); }
 
-/* Botones de la ficha: círculos de cristal */
+/* Item detail buttons: glass circles */
 .detailButton:not(.btnPlay) {
   background: var(--nb-glass) !important; border: 1px solid rgba(255,255,255,.1) !important;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); margin: 0 .2em !important;
@@ -216,16 +216,16 @@ body { color: var(--nb-text); }
 .ratingbutton-icon-withrating { color: #ff5a6e !important; }
 .playstatebutton-icon-played { color: #4ade80 !important; }
 
-/* Píldoras */
+/* Pills */
 .emby-button { border-radius: 999px !important; transition: background .2s ease, transform .15s var(--nb-ease), filter .2s ease !important; }
 .emby-button:active { transform: scale(.97); }
 .raised:hover:not(.button-submit) { background: #26262e !important; }
 .button-submit:hover { filter: brightness(.92); }
 
-/* Selects de audio/subtítulos */
+/* Audio and subtitle dropdowns */
 .trackSelections .emby-select, .selectContainer .emby-select { border-radius: 999px !important; padding-left: 1em !important; background: var(--nb-glass) !important; }
 
-/* Géneros, etiquetas, enlaces como píldoras */
+/* Genres, tags, and links as pills */
 .itemGenres a, .itemTags a, .itemExternalLinks a, .itemDetailsGroup a.button-link {
   display: inline-block; padding: .12em .7em; margin: .15em .05em; border-radius: 999px;
   background: rgba(255,255,255,.06); border: 1px solid var(--nb-line); text-decoration: none !important; transition: background .2s ease;
@@ -233,24 +233,24 @@ body { color: var(--nb-text); }
 .itemGenres a:hover, .itemTags a:hover, .itemExternalLinks a:hover, .itemDetailsGroup a.button-link:hover { background: rgba(255,255,255,.14); }
 .mediaInfoOfficialRating, .mediaInfoItem.mediaInfoText { border-radius: 999px !important; padding: .1em .6em !important; }
 
-/* Póster de la ficha */
+/* Item details poster */
 .detailImageContainer .cardScalable { border-radius: 20px !important; box-shadow: 0 24px 60px rgba(0,0,0,.65) !important; }
 
-/* Reparto en círculo */
+/* Circular cast portraits */
 #castCollapsible .cardScalable, #castCollapsible .cardImageContainer { border-radius: 50% !important; }
 #castCollapsible .cardPadder { padding-bottom: 100% !important; }
 
-/* Flecha de sección animada y botones de scroll */
+/* Animated section arrow and scroll buttons */
 .sectionTitleTextButton .material-icons { transition: transform .2s var(--nb-ease); }
 .sectionTitleTextButton:hover .material-icons { transform: translateX(3px); }
 .emby-scrollbuttons .paper-icon-button-light { background: var(--nb-glass) !important; border: 1px solid var(--nb-line) !important; }
 
-/* Pestañas como píldoras */
+/* Pill-shaped tabs */
 .emby-tab-button { border-radius: 999px !important; margin: 0 .15em !important; border-bottom: 0 !important; transition: background .2s ease, color .2s ease; }
 .emby-tab-button:hover { background: rgba(255,255,255,.06); }
 .emby-tab-button-active { background: rgba(255,255,255,.12) !important; color: #fff !important; border-bottom: 0 !important; }
 
-/* Menús con cristal */
+/* Glass menus */
 .MuiPaper-root.MuiMenu-paper, .MuiPopover-paper, .actionSheet {
   background: rgba(24,24,30,.82) !important; backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
   border-radius: 16px !important; box-shadow: 0 24px 60px rgba(0,0,0,.6) !important; padding: 4px !important;
@@ -259,56 +259,56 @@ body { color: var(--nb-text); }
 .MuiDivider-root { border-color: var(--nb-line) !important; }
 .MuiListItemIcon-root { color: var(--nb-muted) !important; }
 
-/* Diálogos: sin tocar su animación (Jellyfin espera a que termine para cerrarlos) */
+/* Dialogs: leave their animation unchanged (Jellyfin waits for it to finish before closing them) */
 .dialog, .formDialog { border-radius: 20px !important; box-shadow: 0 30px 80px rgba(0,0,0,.7) !important; }
 .dialogBackdropOpened { background: rgba(0,0,0,.55) !important; backdrop-filter: blur(6px); }
 
-/* Listas */
+/* Lists */
 .listItem { border-radius: 14px !important; transition: background .15s ease; }
 .listItemImage { border-radius: 12px !important; overflow: hidden; }
 .paperList { border: 1px solid var(--nb-line); overflow: hidden; }
 
-/* Checkbox/toggles */
+/* Checkboxes and toggles */
 .checkboxOutline { border-radius: 6px !important; }
 .mdl-switch__track { border-radius: 99px !important; }
 .mdl-switch.is-checked .mdl-switch__track { background: rgba(255,255,255,.5) !important; }
 .mdl-switch__thumb { background: #fff !important; }
 
-/* Buscador */
+/* Search box */
 #searchTextInput, .searchFields .emby-input { border-radius: 999px !important; padding-left: 1.2em !important; }
 
-/* Reproductor */
+/* Player */
 .videoOsdBottom .paper-icon-button-light:hover, .osdHeader .paper-icon-button-light:hover { background: rgba(255,255,255,.14) !important; }
 .mdl-slider-background-flex { border-radius: 99px !important; overflow: hidden; }
 .sliderBubble { background: var(--nb-glass) !important; backdrop-filter: blur(10px); border-radius: 10px !important; border: 1px solid var(--nb-line); }
 .skip-button, button.skip-button { border-radius: 999px !important; background: rgba(255,255,255,.92) !important; color: #000 !important; }
 
-/* Entrada suave */
+/* Subtle entrance animation */
 .homeSectionsContainer, .itemsContainer.vertical-wrap { animation: nbFade .4s ease backwards; }
 @keyframes nbFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 :focus-visible { outline: 2px solid rgba(255,255,255,.7) !important; outline-offset: 2px; }
-/* Movimiento reducido: animaciones casi instantáneas, NO "none" (Jellyfin espera animationend para cerrar menús y diálogos) */
+/* Reduced motion: use near-instant animations, NOT "none" (Jellyfin waits for animationend before closing menus and dialogs) */
 @media (prefers-reduced-motion: reduce) { *:not(.dialog), *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 @media (max-width: 600px) { :root { --nb-radius: 12px; } }
 .cardOverlayFab-primary { background: rgba(255,255,255,.92) !important; color: #000 !important; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 .cardOverlayContainer { background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,.08) 60%) !important; }
 .card:hover .cardText, .card:hover .cardText-secondary { opacity: 1 !important; }
-/* Píldoras sin comas */
+/* Pills without commas */
 .itemTags, .itemExternalLinks, .detailsGroupItem .content { font-size: 0 !important; }
 .itemTags a, .itemExternalLinks a, .detailsGroupItem .content a { font-size: .85rem !important; margin: .15em .3em .15em 0 !important; }
-.itemTags::before { content: "Etiquetas"; font-size: .85rem; color: var(--nb-muted); margin-right: .6em; }
+.itemTags::before { content: "Tags"; font-size: .85rem; color: var(--nb-muted); margin-right: .6em; }
 .detailsGroupItem .label { color: var(--nb-muted); }
-/* Fondo de ficha más visible */
+/* More visible item details backdrop */
 .backgroundContainer.withBackdrop { opacity: 1 !important; background: linear-gradient(to bottom, rgba(11,11,13,.25), rgba(11,11,13,.82) 50%, var(--nb-bg) 85%) !important; }
 .trackSelections .emby-select { padding-right: 2.4em !important; }
 .detailsGroupItem .focuscontainer-x { font-size: 0 !important; }
 .detailsGroupItem .focuscontainer-x a { font-size: .85rem !important; margin: .15em .3em .15em 0 !important; }
-/* Listas de ajustes como filas suaves */
+/* Settings lists with lightly styled rows */
 .listItem-border { display: block; border-radius: 12px !important; border-bottom: 0 !important; margin: 2px 0 !important; transition: background .15s ease; }
 .listItem-border:hover { background: rgba(255,255,255,.06) !important; }
 .listItem-border .listItemIcon { background: rgba(255,255,255,.07); border-radius: 10px; padding: .35em; }
-/* Formularios MUI (12.x) */
+/* MUI forms (12.x) */
 .MuiFilledInput-root, .MuiOutlinedInput-root { background: var(--nb-surface-2) !important; border-radius: 12px !important; border: 1px solid var(--nb-line); transition: border-color .2s ease, background .2s ease; }
 .MuiFilledInput-root:hover, .MuiOutlinedInput-root:hover { background: #22222a !important; }
 .MuiFilledInput-root.Mui-focused, .MuiOutlinedInput-root.Mui-focused { border-color: rgba(255,255,255,.35); }
@@ -326,24 +326,24 @@ body { color: var(--nb-text); }
 .MuiAlert-root { border-radius: 14px !important; }
 .MuiCard-root, .MuiAccordion-root { border-radius: 16px !important; background-color: var(--nb-surface) !important; }
 
-/* ====================== v3: acento + tarjetas + efectos ====================== */
+/* ====================== v3: accent + cards + effects ====================== */
 :root {
-  --nb-a1: #8b5cf6;               /* acento 1 (violeta) */
+  --nb-a1: #8b5cf6;               /* accent 1 (violet) */
   --nb-a1-rgb: 139,92,246;
-  --nb-a2: #22d3ee;               /* acento 2 (cian) */
+  --nb-a2: #22d3ee;               /* accent 2 (cyan) */
   --nb-a2-rgb: 34,211,238;
   --nb-grad: linear-gradient(135deg, var(--nb-a1), var(--nb-a2));
   --nb-glow: 0 0 0 1px rgba(var(--nb-a1-rgb),.45), 0 14px 40px rgba(var(--nb-a1-rgb),.28);
 }
 
-/* Fondo con un leve resplandor de color */
+/* Background with a subtle color glow */
 html { background: var(--nb-bg) !important; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
     radial-gradient(1200px 600px at 10% -10%, rgba(var(--nb-a1-rgb),.10), transparent 60%),
     radial-gradient(1000px 500px at 100% 0%, rgba(var(--nb-a2-rgb),.07), transparent 60%); }
 
-/* ---------- Botones con acento ---------- */
+/* ---------- Accent buttons ---------- */
 .detailButton.btnPlay, .cardOverlayFab-primary, .button-submit, .emby-button.button-submit, .MuiButton-containedPrimary {
   background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; border: 0 !important;
 }
@@ -354,7 +354,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .button-submit:hover, .MuiButton-containedPrimary:hover { filter: brightness(1.12) !important; }
 .detailButton:not(.btnPlay):hover { border-color: rgba(var(--nb-a1-rgb),.6) !important; color: #fff; }
 
-/* Cabecera: sección activa con degradado suave y subrayado */
+/* Header: active section with a subtle gradient and underline */
 .MuiAppBar-root .MuiButton-textPrimary {
   background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.28), rgba(var(--nb-a2-rgb),.18)) !important;
   box-shadow: inset 0 0 0 1px rgba(var(--nb-a1-rgb),.35);
@@ -363,10 +363,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .MuiAppBar-root .MuiButton-root .MuiButton-icon { transition: transform .2s var(--nb-ease); }
 .MuiAppBar-root .MuiButton-root:hover .MuiButton-icon { transform: translateY(-1px) scale(1.08); }
 
-/* Pestañas */
+/* Tabs */
 .emby-tab-button-active { background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.3), rgba(var(--nb-a2-rgb),.2)) !important; box-shadow: inset 0 0 0 1px rgba(var(--nb-a1-rgb),.35); }
 
-/* Progreso, sliders, indicadores con degradado */
+/* Gradient for progress bars, sliders, and indicators */
 .itemProgressBarForeground, .mdl-slider-background-lower { background: var(--nb-grad) !important; }
 .countIndicator { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; }
 .playedIndicator { background: rgba(16,185,129,.95) !important; color: #fff !important; }
@@ -381,7 +381,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 ::selection { background: rgba(var(--nb-a1-rgb),.45); }
 ::-webkit-scrollbar-thumb:hover { background: rgba(var(--nb-a1-rgb),.55); }
 
-/* ---------- Títulos de sección con marca de acento ---------- */
+/* ---------- Section titles with an accent marker ---------- */
 .sectionTitle.sectionTitle-cards, .homeSectionsContainer .sectionTitle, .verticalSection > .sectionTitleContainer .sectionTitle, .detailSectionHeader h2 {
   position: relative;
 }
@@ -391,26 +391,26 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .sectionTitleTextButton:hover .sectionTitle { color: #fff; }
 .sectionTitleTextButton:hover .material-icons { color: var(--nb-a2) !important; }
 
-/* ---------- Tarjetas: info alineada a la izquierda y mejor jerarquía ---------- */
+/* ---------- Cards: left-aligned info and clearer visual hierarchy ---------- */
 .cardFooter { text-align: left !important; padding: .55em .25em .2em !important; }
 .cardFooter .cardText { justify-content: flex-start !important; text-align: left !important; padding-left: .1em !important; padding-right: .1em !important; }
 .cardFooter .cardText:first-child, .cardFooter .cardText-first { font-weight: 600 !important; font-size: .92em !important; letter-spacing: -.005em; color: var(--nb-text); }
 .cardFooter .cardText-secondary { font-size: .78em !important; color: var(--nb-muted) !important; margin-top: .1em; }
-/* Las tarjetas de "Mis contenidos" (bibliotecas) siguen centradas */
+/* "My Media" cards (libraries) stay centered */
 .section0 .cardFooter, .section0 .cardFooter .cardText, .homeLibraryButton .cardFooter { text-align: center !important; justify-content: center !important; }
 .card:hover .cardFooter .cardText:first-child { color: #fff !important; }
 
-/* Tarjetas apaisadas (seguir viendo, episodios): info superpuesta en la imagen */
+/* Landscape cards (Continue Watching, episodes): overlay info on the image */
 .overflowBackdropCard .cardScalable::before, .backdropCard .cardScalable::before {
   content: ""; position: absolute; inset: 55% 0 0 0; z-index: 1; border-radius: 0 0 var(--nb-radius) var(--nb-radius);
   background: linear-gradient(to top, rgba(0,0,0,.75), transparent); pointer-events: none;
 }
 
-/* Hover con brillo de color */
+/* Accent glow on hover */
 .card:hover .cardScalable { box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--nb-a1-rgb),.45), 0 10px 40px rgba(var(--nb-a1-rgb),.22) !important; }
 .card.show-focus:focus .cardScalable { box-shadow: 0 0 0 2px var(--nb-a1), 0 0 30px rgba(var(--nb-a1-rgb),.45) !important; }
 
-/* Brillo diagonal al pasar */
+/* Diagonal sheen on hover */
 .cardImageContainer::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
@@ -418,7 +418,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 }
 .card:hover .cardImageContainer::after { transform: translateX(120%); }
 
-/* ---------- Ficha ---------- */
+/* ---------- Item details ---------- */
 .detailPagePrimaryContainer h1.itemName { font-size: 2.3em !important; line-height: 1.1; }
 .detailPagePrimaryContainer h3.itemName { font-size: 1em !important; color: var(--nb-muted) !important; font-weight: 500 !important; }
 .detailPagePrimaryContainer .parentName, .originalTitle { color: var(--nb-muted) !important; font-weight: 500 !important; }
@@ -428,23 +428,23 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .tagline, .itemTagline { font-size: 1.15em !important; font-weight: 600; background: var(--nb-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 .itemGenres a:hover, .itemTags a:hover, .itemExternalLinks a:hover, .detailsGroupItem .focuscontainer-x a:hover { background: rgba(var(--nb-a1-rgb),.25) !important; border-color: rgba(var(--nb-a1-rgb),.5) !important; }
 
-/* Episodios en lista */
+/* Episode list */
 .listItem:hover { background: linear-gradient(90deg, rgba(var(--nb-a1-rgb),.12), transparent) !important; }
 .listItemImage .itemProgressBar { margin: 0 6px 6px !important; }
 
-/* Menú: icono con acento al pasar */
+/* Menu: accent-colored icon on hover */
 .MuiMenuItem-root:hover .MuiListItemIcon-root { color: var(--nb-a2) !important; }
 .MuiMenuItem-root:hover { background: rgba(var(--nb-a1-rgb),.14) !important; }
 .listItem-border:hover .listItemIcon { background: var(--nb-grad); color: var(--nb-on-accent); }
 
-/* Avatar con anillo */
+/* Avatar with a ring */
 .headerUserButtonRound, .MuiAppBar-root .MuiAvatar-root { box-shadow: 0 0 0 2px var(--nb-bg), 0 0 0 3.5px rgba(var(--nb-a1-rgb),.8); border-radius: 50%; }
 
-/* Reproductor */
+/* Player */
 .videoOsdBottom .btnPause, .nowPlayingBar .playPauseButton { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; border-radius: 50% !important; }
 .skip-button, button.skip-button { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; }
 
-/* v3 fixes: estructura real de tarjetas (sin .cardFooter) */
+/* v3 fixes: actual card structure (no .cardFooter) */
 .cardBox > .cardText, .cardBox > .cardTextCentered { justify-content: flex-start !important; text-align: left !important; padding-left: .2em !important; padding-right: .2em !important; }
 .cardBox > .cardText-first { font-weight: 600 !important; font-size: .92em !important; padding-top: .55em !important; }
 .cardBox > .cardText-secondary { font-size: .78em !important; color: var(--nb-muted) !important; }
@@ -453,12 +453,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .card:hover .cardBox > .cardText-secondary { color: #b4b4c0 !important; }
 .cardIndicators .countIndicator, .countIndicator.indicator { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; }
 .cardIndicators .playedIndicator, .playedIndicator.indicator { background: rgba(16,185,129,.95) !important; color: #fff !important; }
-/* sombra que no oscurezca el título */
+/* shadow that doesn't darken the title */
 .card:hover .cardScalable { box-shadow: 0 12px 26px -10px rgba(0,0,0,.7), 0 0 0 1px rgba(var(--nb-a1-rgb),.55), 0 0 28px rgba(var(--nb-a1-rgb),.25) !important; }
 
-/* ====================== v4: ficha completa ====================== */
+/* ====================== v4: full item details page ====================== */
 
-/* ---------- Logo de la película en lugar del título ---------- */
+/* ---------- Movie logo instead of the title ---------- */
 .layout-desktop .itemDetailPage .detailLogo {
   left: 32.45vw !important; right: auto !important;
   width: min(30vw, 460px) !important; height: 14vh !important;
@@ -467,10 +467,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
   filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,255,255,.18)) drop-shadow(0 6px 20px rgba(0,0,0,.7)) !important;
   z-index: 3;
 }
-/* Si hay logo, se oculta el título en texto (queda el original pequeño debajo) */
+/* If a logo is available, hide the text title (the small original title remains below) */
 @media (min-width: 901px) { .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.itemName { display: none !important; } }
 
-/* ---------- Animación de entrada de la ficha ---------- */
+/* ---------- Item details entrance animation ---------- */
 .itemDetailPage:not(.hide) .itemBackdrop { animation: nbZoomOut 1.2s var(--nb-ease) backwards; }
 .itemDetailPage:not(.hide) .detailLogo { animation: nbRise .7s var(--nb-ease) .15s backwards; }
 .itemDetailPage:not(.hide) .detailImageContainer { animation: nbRise .7s var(--nb-ease) .05s backwards; }
@@ -481,7 +481,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 @keyframes nbZoomOut { from { transform: scale(1.08); opacity: .4; } to { transform: none; opacity: 1; } }
 @keyframes nbRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* Botones principales: aparecen uno detrás de otro */
+/* Main buttons: appear one after another */
 .itemDetailPage:not(.hide) .mainDetailButtons > .detailButton:not(.hide) { animation: nbPopIn .45s var(--nb-ease) backwards; }
 .mainDetailButtons > .detailButton:nth-child(1) { animation-delay: .32s !important; }
 .mainDetailButtons > .detailButton:nth-child(2) { animation-delay: .37s !important; }
@@ -494,7 +494,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 @keyframes nbPopIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 .detailButton.btnPlay { width: 3.4em !important; height: 3.4em !important; }
 
-/* ---------- Orden de la información ---------- */
+/* ---------- Information order ---------- */
 .detailPagePrimaryContent .detailSection { display: flex; flex-direction: column; }
 .detailPagePrimaryContent .detailSectionContent { display: contents; }
 .detailSection > .itemGenres, .detailSection .itemGenres { order: 1; }
@@ -508,7 +508,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .detailSection > *:not(.itemGenres):not(.tagline):not(.overview):not(.overview-controls):not(.trackSelections):not(.itemDetailsGroup):not(.itemTags):not(.itemExternalLinks) { order: 9; }
 .detailSection .overview { font-size: 1.02em; margin: .2em 0 1.2em !important; }
 
-/* ---------- Selectores Vídeo / Audio / Subtítulos como tarjetas ---------- */
+/* ---------- Video / Audio / Subtitle selectors as cards ---------- */
 .trackSelections {
   display: grid !important; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
   max-width: 980px; margin: 0 0 1.4em !important;
@@ -526,7 +526,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
   transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.35);
 }
 .trackSelections .selectContainer:focus-within { border-color: rgba(var(--nb-a2-rgb),.6); }
-/* Icono a la izquierda */
+/* Icon on the left */
 .trackSelections .selectContainer::before {
   font-family: 'Material Icons'; font-size: 20px; line-height: 1; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga';
   position: absolute; left: .7em; top: 50%; transform: translateY(-50%);
@@ -537,12 +537,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .trackSelections .selectVideoContainer::before { content: "movie"; }
 .trackSelections .selectAudioContainer::before { content: "graphic_eq"; }
 .trackSelections .selectSubtitlesContainer::before { content: "subtitles"; }
-/* Etiqueta pequeña arriba */
+/* Small label at the top */
 .trackSelections .selectLabel {
   width: auto !important; margin: 0 0 .1em !important; padding: 0 !important;
   font-size: .68em !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--nb-muted) !important;
 }
-/* Select limpio */
+/* Minimal dropdown styling */
 .trackSelections .emby-select, .trackSelections .detailTrackSelect {
   background: transparent !important; border: 0 !important; border-radius: 0 !important;
   padding: 0 1.6em 0 0 !important; height: auto !important; min-height: 1.5em;
@@ -555,7 +555,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .trackSelections .selectContainer:has(select[disabled]):hover { transform: none; }
 .trackSelections option { background: #18181d; color: var(--nb-text); }
 
-/* ---------- Bloque director / estudios / géneros como tabla limpia ---------- */
+/* ---------- Director / studios / genres in a simple table ---------- */
 .itemDetailsGroup {
   display: grid; gap: .45em; margin: 0 0 1.2em !important; padding: 1em 1.1em; max-width: 980px;
   background: rgba(255,255,255,.025); border: 1px solid var(--nb-line); border-radius: 16px;
@@ -564,15 +564,15 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .itemDetailsGroup .detailsGroupItem.hide { display: none !important; }
 .itemDetailsGroup .label { font-size: .78em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--nb-muted) !important; }
 
-/* ---------- Etiquetas al final, más discretas ---------- */
+/* ---------- Less prominent tags at the bottom ---------- */
 .detailSection .itemTags { margin: .2em 0 .5em !important; opacity: .85; }
 .detailSection .itemTags a { font-size: .78rem !important; background: transparent !important; color: var(--nb-muted) !important; }
 .detailSection .itemTags a::before { content: "#"; opacity: .6; margin-right: 1px; }
 .detailSection .itemTags a:hover { color: #fff !important; }
 .detailSection .itemExternalLinks a { font-size: .78rem !important; }
-.detailSection .itemExternalLinks::before { content: "Enlaces"; font-size: .85rem; color: var(--nb-muted); margin-right: .6em; }
+.detailSection .itemExternalLinks::before { content: "Links"; font-size: .85rem; color: var(--nb-muted); margin-right: .6em; }
 
-/* ---------- Ribbon: datos con separadores suaves ---------- */
+/* ---------- Ribbon: metadata with subtle separators ---------- */
 .detailRibbon .itemMiscInfo { gap: .2em; align-items: center; }
 .detailRibbon .itemMiscInfo .mediaInfoItem:not(:last-child)::after { content: "•"; margin-left: .55em; color: rgba(255,255,255,.25); }
 .detailRibbon .itemMiscInfo .mediaInfoOfficialRating::after, .detailRibbon .itemMiscInfo .mediaInfoText::after { content: none !important; }
@@ -589,9 +589,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .trackSelections .selectContainer { padding-left: 3.7em !important; }
 .itemDetailsGroup:not(:has(.detailsGroupItem:not(.hide))) { display: none !important; }
 
-/* ====================== v5: desplegables, reproductor, carrusel ====================== */
+/* ====================== v5: dropdowns, player, carousel ====================== */
 
-/* ---------- Desplegable de pistas personalizado (Chrome/Edge 135+) ---------- */
+/* ---------- Custom track dropdown (Chrome/Edge 135+) ---------- */
 .trackSelections select:focus, .trackSelections select:focus-visible { outline: none !important; box-shadow: none !important; }
 .trackSelections .selectContainer:focus-within { border-color: rgba(var(--nb-a2-rgb),.6) !important; box-shadow: 0 0 0 3px rgba(var(--nb-a2-rgb),.15); }
 .trackSelections select, .trackSelections select::picker(select) { appearance: base-select; }
@@ -614,11 +614,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .trackSelections option:hover, .trackSelections option:focus-visible { background: rgba(var(--nb-a1-rgb),.18) !important; outline: none; }
 .trackSelections option:checked { background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.35), rgba(var(--nb-a2-rgb),.2)) !important; font-weight: 600; }
 .trackSelections option::checkmark { content: "✓"; color: var(--nb-a2); margin-left: -1.3em; width: 1.3em; }
-/* Resto de selects nativos en oscuro */
+/* Use dark styling for the remaining native selects */
 select { color-scheme: dark; }
 .emby-select:focus-visible { outline: none !important; }
 
-/* ---------- Reproductor ---------- */
+/* ---------- Player ---------- */
 .videoOsdBottom {
   background: linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.55) 55%, transparent) !important;
   padding: 2.5em 2.5em 1.4em !important;
@@ -629,7 +629,7 @@ select { color-scheme: dark; }
 .osdSecondaryMediaInfo, .osdMediaInfo, .osdPositionText, .osdDurationText, .endsAtText { color: rgba(255,255,255,.7) !important; font-variant-numeric: tabular-nums; }
 .videoOsdBottom .osdPoster img, .osdPoster .cardImageContainer { border-radius: 12px !important; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
 
-/* Barra de progreso */
+/* Progress bar */
 .osdPositionSlider, .videoOsdBottom .sliderContainer, .videoOsdBottom .mdl-slider-container { height: 18px; }
 .videoOsdBottom .mdl-slider-background-flex { height: 5px !important; border-radius: 99px !important; transition: height .15s ease; background: rgba(255,255,255,.18) !important; }
 .videoOsdBottom .sliderContainer:hover .mdl-slider-background-flex, .videoOsdBottom .mdl-slider-container:hover .mdl-slider-background-flex { height: 8px !important; }
@@ -642,7 +642,7 @@ select { color-scheme: dark; }
 .sliderBubbleText { font-variant-numeric: tabular-nums; }
 .chapterMarkerContainer .chapterMarker, .sliderMarker { background: rgba(255,255,255,.7) !important; border-radius: 2px; }
 
-/* Botones */
+/* Buttons */
 .videoOsdBottom .paper-icon-button-light, .osdHeader .paper-icon-button-light {
   width: 2.6em; height: 2.6em; border-radius: 50% !important; color: #fff !important;
   transition: background .18s ease, transform .18s var(--nb-ease) !important;
@@ -658,7 +658,7 @@ select { color-scheme: dark; }
 .videoOsdBottom .buttons { align-items: center; gap: .15em; }
 .videoOsdBottom .volumeButtons .mdl-slider-background-flex { height: 4px !important; }
 
-/* Saltar intro / créditos y siguiente episodio */
+/* Skip intro / credits and next episode */
 .skip-button, .skipIntro, button.skip-button, .intro-skipper-button, #skipIntro {
   background: rgba(20,20,26,.72) !important; color: #fff !important;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -675,7 +675,7 @@ select { color-scheme: dark; }
 .upNextContainer .btnHide { border-radius: 999px !important; }
 .upNextContainer-countdownText, .upNextDialog-countdownText { color: var(--nb-a2) !important; font-weight: 700; }
 
-/* Menús del reproductor (calidad, audio, subtítulos, velocidad) */
+/* Player menus (quality, audio, subtitles, speed) */
 .actionSheet.actionsheet-not-fullscreen, .videoPlayerContainer ~ .dialogContainer .actionSheet {
   background: rgba(18,18,24,.86) !important; backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
   border: 1px solid rgba(255,255,255,.1) !important; border-radius: 18px !important;
@@ -685,16 +685,16 @@ select { color-scheme: dark; }
 .actionsheetMenuItemIcon.check, .actionSheetMenuItem .material-icons.check { color: var(--nb-a2) !important; }
 .actionSheetTitle { font-weight: 700 !important; letter-spacing: -.01em; }
 
-/* Barra inferior de reproducción (música / mini reproductor) */
+/* Bottom playback bar (music / mini player) */
 .nowPlayingBar { border-radius: 18px 18px 0 0; }
 .nowPlayingBarPositionSlider .mdl-slider-background-lower { background: var(--nb-grad) !important; }
 .nowPlayingImage { border-radius: 10px !important; overflow: hidden; }
 
-/* Cargando */
+/* Loading */
 .docspinner .mdl-spinner__layer, .mdl-spinner__layer { border-color: var(--nb-a1) !important; }
 .mdl-spinner__circle { border-color: var(--nb-a1) !important; }
 
-/* ---------- Carrusel destacado (nebula-home.js) ---------- */
+/* ---------- Featured carousel (nebula-home.js) ---------- */
 .nbHero {
   position: relative; margin-top: .8em !important; height: var(--nb-hero-height, min(68vh, 640px)); min-height: 380px; margin: 0 3.3% 1.6em; border-radius: 24px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); isolation: isolate;
@@ -762,13 +762,13 @@ select { color-scheme: dark; }
 .videoOsdBottom :focus-visible, .osdHeader :focus-visible { outline: none !important; box-shadow: 0 0 0 2px rgba(var(--nb-a2-rgb),.7) !important; }
 .videoOsdBottom :focus:not(:focus-visible) { outline: none !important; }
 
-/* ====================== v6: episodios, login, móvil ====================== */
+/* ====================== v6: episodes, login, mobile ====================== */
 
-/* Ficha de temporada/episodio: si hay logo, se oculta también el nombre de la serie */
+/* Season / episode details: if a logo is available, also hide the series name */
 @media (min-width: 901px) { .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName { display: none !important; } }
 .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h3.itemName { font-size: 1.25em !important; font-weight: 700 !important; color: var(--nb-text) !important; }
 
-/* ---------- Lista de episodios como tarjetas ---------- */
+/* ---------- Episode list as cards ---------- */
 .vertical-list .listItem.listItem-largeImage {
   display: block; margin: 0 0 12px !important; padding: 10px !important; border-radius: 18px !important;
   background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.015)) !important;
@@ -807,24 +807,24 @@ select { color-scheme: dark; }
 }
 .listItem-largeImage:hover .listItem-overview { -webkit-line-clamp: 4; }
 
-/* Botones del episodio: discretos, aparecen al pasar */
+/* Episode buttons: unobtrusive and visible on hover */
 .listItem-largeImage .listViewUserDataButtons { display: flex; gap: .2em; opacity: .45; transition: opacity .2s ease; }
 .listItem-largeImage:hover .listViewUserDataButtons { opacity: 1; }
 .listItem-largeImage .listItemButton { width: 2.4em; height: 2.4em; border-radius: 50% !important; background: rgba(255,255,255,.06) !important; }
 .listItem-largeImage .listItemButton:hover { background: rgba(255,255,255,.16) !important; }
 .playstatebutton-icon-played { color: #34d399 !important; }
 
-/* Episodio visto: imagen algo apagada y chip ✓ */
+/* Watched episode: slightly dimmed image and ✓ chip */
 .listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large { filter: saturate(.6) brightness(.8); }
 .listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large::before {
-  content: "✓ Visto"; position: absolute; top: 8px; left: 8px; z-index: 2; font-size: .72em; font-weight: 700;
+  content: "✓ Watched"; position: absolute; top: 8px; left: 8px; z-index: 2; font-size: .72em; font-weight: 700;
   padding: .2em .65em; border-radius: 999px; background: rgba(16,185,129,.92); color: #fff;
 }
 
-/* Selector de temporadas / episodios del mismo season (fila horizontal) */
+/* Season selector / episodes from the same season (horizontal row) */
 .childrenItemsContainer.scrollSlider .card { scroll-snap-align: start; }
 
-/* ---------- Pantalla de login ---------- */
+/* ---------- Login screen ---------- */
 #loginPage, .loginPage {
   background:
     radial-gradient(900px 500px at 15% 10%, rgba(var(--nb-a1-rgb),.22), transparent 60%),
@@ -844,7 +844,7 @@ select { color-scheme: dark; }
 #loginPage .button-submit { width: 100%; height: 3.1em; font-size: 1.02em; margin-top: .4em !important; box-shadow: 0 10px 30px rgba(var(--nb-a1-rgb),.4) !important; }
 #loginPage .raised:not(.button-submit), #loginPage .button-flat { width: 100%; border-radius: 999px !important; }
 #loginPage .disclaimerContainer, #loginPage .loginDisclaimer { color: var(--nb-muted); text-align: center; }
-/* Selector de usuarios con avatar */
+/* User picker with avatars */
 #loginPage .itemsContainer .card { transition: transform .25s var(--nb-ease); }
 #loginPage .itemsContainer .card:hover { transform: translateY(-4px); }
 #loginPage .itemsContainer .cardScalable, #loginPage .itemsContainer .cardImageContainer { border-radius: 50% !important; }
@@ -852,17 +852,17 @@ select { color-scheme: dark; }
 #loginPage .itemsContainer .cardText { text-align: center !important; justify-content: center !important; }
 .selectServerPage .card .cardScalable { border-radius: 18px !important; }
 
-/* ---------- Móvil / pantallas estrechas ---------- */
+/* ---------- Mobile / narrow screens ---------- */
 @media (max-width: 700px) {
   :root { --nb-radius: 12px; }
   .MuiAppBar-root .MuiButton-root { padding: .35em .7em !important; min-width: 0 !important; }
   .sectionTitle.sectionTitle-cards { font-size: 1.05em !important; }
   .cardBox > .cardText-first { font-size: .85em !important; }
   .cardBox > .cardText-secondary { font-size: .72em !important; }
-  .card:hover .cardScalable, .card:hover .cardImageContainer { transform: none !important; }   /* sin "saltos" al tocar */
+  .card:hover .cardScalable, .card:hover .cardImageContainer { transform: none !important; }   /* no layout jumps on tap */
   .cardImageContainer::after { display: none; }
 
-  /* Ficha */
+  /* Item details */
   .layout-mobile .detailRibbon { background: linear-gradient(to bottom, rgba(11,11,13,.0), var(--nb-bg) 40%) !important; }
   .layout-mobile .itemName, .layout-mobile h1.itemName, .layout-mobile h1.parentName { font-size: 1.6em !important; text-align: center; }
   .layout-mobile .itemMiscInfo { justify-content: center; }
@@ -872,7 +872,7 @@ select { color-scheme: dark; }
   .itemDetailsGroup .detailsGroupItem { grid-template-columns: 6.5em 1fr; }
   .detailSection .overview { font-size: .95em; }
 
-  /* Episodios en columna */
+  /* Episodes in a column */
   .listItem-largeImage .listItem-content { flex-wrap: wrap; gap: .7em; }
   .listItem-largeImage .listItemImage-large { width: 100% !important; }
   .listItem-largeImage .listItemBody { flex: 1 1 60%; }
@@ -882,11 +882,11 @@ select { color-scheme: dark; }
   /* Login */
   #loginPage .manualLoginForm, #loginPage form { padding: 1.4em 1.2em 1.1em !important; border-radius: 18px; }
 
-  /* Reproductor */
+  /* Player */
   .videoOsdBottom { padding: 1.5em 1em 1em !important; }
   .videoOsdBottom .btnPause { width: 3em !important; height: 3em !important; }
 
-  /* Menús desde abajo */
+  /* Menus open from the bottom */
   .actionSheet.actionsheet-fullscreen, .actionsheet-not-fullscreen { border-radius: 20px 20px 0 0 !important; }
 }
 .listItem-largeImage .listItemImageButton.paper-icon-button-light, .listItem-largeImage .listItemImageButton.paper-icon-button-light:hover { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; }
@@ -907,9 +907,9 @@ select { color-scheme: dark; }
 #loginPage .readOnlyContent .raised, #loginPage .readOnlyContent .emby-button { background: rgba(255,255,255,.05) !important; border: 1px solid var(--nb-line) !important; }
 #loginPage .readOnlyContent .emby-button:hover { background: rgba(var(--nb-a1-rgb),.18) !important; }
 
-/* ====================== v7: búsqueda, favoritos, TV en vivo, panel ====================== */
+/* ====================== v7: search, favorites, live TV, dashboard ====================== */
 
-/* ---------- Búsqueda ---------- */
+/* ---------- Search ---------- */
 .searchFields { padding-top: 1.4em !important; padding-bottom: .6em !important; }
 .searchFieldsInner { position: relative; max-width: 720px; margin: 0 auto; }
 .searchFieldsInner .searchfields-icon { position: absolute; left: .9em; z-index: 2; color: var(--nb-muted); pointer-events: none; transition: color .2s ease; }
@@ -927,14 +927,14 @@ select { color-scheme: dark; }
 .searchResults .verticalSection:nth-child(4) { animation-delay: .18s; }
 .noItemsMessage, .searchResults .noItemsMessage { text-align: center; color: var(--nb-muted); padding: 3em 1em; font-size: 1.05em; }
 
-/* ---------- Favoritos vacío ---------- */
+/* ---------- Empty favorites ---------- */
 .homePage .pageTabContent[data-index="1"].is-active:not(:has(.card)) { min-height: 50vh; display: grid !important; place-items: center; }
 .homePage .pageTabContent[data-index="1"].is-active:not(:has(.card))::before {
-  content: "Aún no tienes favoritos\A Pulsa el ♥ en cualquier peli o serie y aparecerá aquí";
+  content: "No favorites yet\A Select the ♥ on any movie or series to add it here.";
   white-space: pre-line; text-align: center; line-height: 1.7; color: var(--nb-muted); font-size: 1.05em;
 }
 
-/* ---------- Televisión en vivo: guía ---------- */
+/* ---------- Live TV guide ---------- */
 .guideDateTabs .guide-date-tab-button { border-radius: 14px !important; padding: .45em .8em !important; line-height: 1.25; }
 .guideDateTabs .emby-tab-button-active { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; box-shadow: 0 6px 18px rgba(var(--nb-a1-rgb),.4) !important; }
 .timeslotHeaders, .guide-headerTimeslots { font-weight: 600; color: var(--nb-muted); }
@@ -963,7 +963,7 @@ select { color-scheme: dark; }
 .currentTimeIndicatorBar { background: var(--nb-a2) !important; box-shadow: 0 0 10px rgba(var(--nb-a2-rgb),.7); }
 .currentTimeIndicatorArrowContainer .material-icons, .currentTimeIndicatorArrow { color: var(--nb-a2) !important; }
 
-/* ---------- Panel de administración (MUI) ---------- */
+/* ---------- Admin dashboard (MUI) ---------- */
 .MuiDrawer-paper {
   background: rgba(14,14,18,.92) !important; backdrop-filter: blur(20px); border-right: 1px solid var(--nb-line) !important;
   border-radius: 0 !important; border-top: 0 !important; border-bottom: 0 !important; border-left: 0 !important;
@@ -977,7 +977,7 @@ select { color-scheme: dark; }
 .MuiDrawer-paper .Mui-selected .MuiListItemIcon-root { color: var(--nb-a2) !important; }
 .MuiDrawer-paper .MuiListSubheader-root { background: transparent !important; color: var(--nb-muted) !important; font-size: .72em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 
-/* Tarjetas del panel */
+/* Dashboard cards */
 .dashboardSection .paperList, .dashboardSection .MuiPaper-root, .MuiCard-root, .MuiTableContainer-root {
   border-radius: 16px !important; background-color: rgba(255,255,255,.035) !important; border: 1px solid var(--nb-line) !important;
 }
@@ -993,7 +993,7 @@ select { color-scheme: dark; }
 .MuiTableCell-root { border-color: var(--nb-line) !important; }
 .MuiDataGrid-root { border-radius: 16px !important; border-color: var(--nb-line) !important; }
 
-/* Sesiones activas (dispositivos) */
+/* Active sessions (devices) */
 .sessionCard, .card.activeSession { border-radius: 16px !important; }
 .activeSession .playbackProgress .itemProgressBarForeground, .sessionCard .itemProgressBarForeground { background: var(--nb-grad) !important; }
 .activeSession .sessionNowPlayingContent, .sessionCard .sessionNowPlayingContent { border-radius: 16px 16px 0 0; }
@@ -1009,7 +1009,7 @@ select { color-scheme: dark; }
 #searchTextInput, .searchFields .emby-input { padding-left: 3.6em !important; }
 .searchFieldsInner .searchfields-icon { left: 1.1em; }
 
-/* Guía: borde izquierdo uniforme (programas que empezaron antes de la hora visible) */
+/* Guide: uniform left border (programs that started before the visible time range) */
 .programGrid.guideScroller {
   margin-left: 6px;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px);
@@ -1018,7 +1018,7 @@ select { color-scheme: dark; }
 .programCell .guideProgramName { padding-left: .9em !important; }
 .programCell .guide-programNameCaret { margin-left: .2em; }
 
-/* Fichas sin imagen de fondo (personas, algunos extras): fondo ambiental */
+/* Detail pages without a backdrop (people, some extras): ambient background */
 html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .itemDetailPage .itemBackdrop {
   background:
     radial-gradient(60% 120% at 25% 0%, rgba(var(--nb-a1-rgb),.35), transparent 70%),
@@ -1031,11 +1031,11 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent);
 }
 .itemDetailPage .itemBackdrop { position: relative; }
-/* Datos de persona (nacimiento, lugar) */
+/* Person details (date and place of birth) */
 .itemDetailPage .detailSectionContent > p:not([class]) { color: var(--nb-muted); margin: .2em 0 !important; }
 .itemDetailPage .detailSectionContent > p:not([class]) b, .itemDetailPage .detailSectionContent > p:not([class]) strong { color: var(--nb-text); }
 
-/* Índice alfabético como barra de cristal */
+/* Alphabetical index as a glass bar */
 .alphaPicker.alphaPicker-vertical, .alphaPicker-fixed {
   background: rgba(20,20,26,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--nb-line); border-radius: 999px; padding: .5em .15em !important; right: .4em !important;
@@ -1043,25 +1043,25 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 }
 .alphaPickerButton { font-size: .72em !important; font-weight: 600; width: 1.9em; height: 1.9em; padding: 0 !important; display: grid !important; place-items: center; border-radius: 50% !important; }
 
-/* Tarjetas: recorte limpio de las esquinas (sin que el color/imagen asome por fuera) */
+/* Cards: clip the corners cleanly so no color or image bleeds through */
 .cardScalable { contain: paint; }
-.card:hover .cardImageContainer { transform: none !important; }                 /* sin zoom interno: era lo que se salía */
+.card:hover .cardImageContainer { transform: none !important; }                 /* no zoom on the inner image: it was spilling outside the card */
 .cardScalable::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06) !important; z-index: 3; }
 .card:hover .cardScalable { box-shadow: 0 12px 26px -10px rgba(0,0,0,.7), 0 0 26px rgba(var(--nb-a1-rgb),.28) !important; }
 .card:hover .cardScalable::after { box-shadow: inset 0 0 0 1.5px rgba(var(--nb-a1-rgb),.75) !important; }
 .cardOverlayContainer { border-radius: inherit !important; overflow: hidden; }
 
-/* Créditos: sin huecos por filas vacías */
+/* Credits: no gaps from empty rows */
 .itemDetailsGroup { display: flex !important; flex-direction: column; gap: 0 !important; }
 .itemDetailsGroup .detailsGroupItem:not(.hide) { margin: .22em 0 !important; }
 
-/* Colecciones: películas alineadas con el texto y algo más grandes */
+/* Collections: slightly larger movies aligned with the text */
 .collectionItems .verticalSection, .collectionItems .sectionTitleContainer, .collectionItems .sectionTitle { padding-left: 0 !important; margin-left: 0 !important; }
 .collectionItems .itemsContainer.collectionItemsContainer { padding-left: 0 !important; padding-right: 0 !important; gap: 4px; }
 .collectionItemsContainer .portraitCard { width: clamp(150px, 11vw, 200px) !important; }
 .collectionItemsContainer .backdropCard, .collectionItemsContainer .overflowBackdropCard { width: clamp(240px, 18vw, 320px) !important; }
 
-/* Panel → Usuarios / tarjetas visuales del panel */
+/* Dashboard → Users / visual dashboard cards */
 .visualCardBox { background: rgba(255,255,255,.03) !important; border: 1px solid var(--nb-line) !important; border-radius: 18px !important; overflow: hidden;
   transition: transform .25s var(--nb-ease), border-color .25s ease, box-shadow .25s ease; }
 .card:hover .visualCardBox { transform: translateY(-3px); border-color: rgba(var(--nb-a1-rgb),.5) !important; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
@@ -1077,7 +1077,7 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .fab, .fab.submit { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; box-shadow: 0 8px 22px rgba(var(--nb-a1-rgb),.45) !important; border-radius: 50% !important; }
 .fab:hover { filter: brightness(1.12); transform: scale(1.06); }
 
-/* Barra de biblioteca: "Reproducir todo" + "Aleatorio" (MuiButtonGroup dentro del AppBar) */
+/* Library bar: "Play All" + "Shuffle" (MuiButtonGroup inside the AppBar) */
 .MuiAppBar-root .MuiButtonGroup-root { gap: 8px; box-shadow: none !important; background: transparent !important; }
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary {
   color: var(--nb-on-accent) !important; font-weight: 600 !important; border: 0 !important; border-radius: 999px !important;
@@ -1087,7 +1087,7 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary .MuiButton-icon,
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary svg { color: #fff !important; }
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(var(--nb-a2-rgb),.4) !important; }
-/* El segundo botón del grupo (aleatorio) como círculo de cristal */
+/* Second button in the group (Shuffle) as a glass circle */
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary:not(:first-child) {
   min-width: 0 !important; width: 2.5em; padding: 0 !important;
   background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.14) !important; box-shadow: none !important;
@@ -1095,14 +1095,14 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary:not(:first-child):hover { background: rgba(var(--nb-a1-rgb),.35) !important; }
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary.Mui-disabled { opacity: .5; }
 
-/* Grupos de botones de texto (filtro, orden, vista, paginación): sin separadores-arco */
+/* Text button groups (filter, sort, view, pagination): no curved separators */
 .MuiButtonGroup-root .MuiButtonGroup-grouped, .MuiButtonGroup-root .MuiButton-text { border-right: 0 !important; border-left: 0 !important; }
 .MuiButtonGroup-text, .MuiButtonGroup-root:not(.MuiButtonGroup-contained) { gap: 2px; }
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-text { min-width: 2.5em !important; height: 2.5em; padding: 0 .6em !important; border-radius: 999px !important; }
 .MuiAppBar-root .MuiButtonGroup-root .MuiButton-text:hover { background: rgba(255,255,255,.08) !important; color: var(--nb-text) !important; }
 
-/* ====================== Rendimiento ====================== */
-/* Desenfoque solo donde aporta (cabecera, menús, diálogos, reproductor). En elementos pequeños, color sólido. */
+/* ====================== Performance ====================== */
+/* Use blur only where it helps (header, menus, dialogs, player). Use a solid color on small elements. */
 .cardOverlayButton, .cardOverlayFab-primary, .detailButton:not(.btnPlay), .nbHero-chip, .nbHero-btn, .nbHero-nav,
 .trackSelections .selectContainer, .emby-scrollbuttons .paper-icon-button-light, .alphaPicker.alphaPicker-vertical, .alphaPicker-fixed,
 .sliderBubble, .skip-button, .upNextContainer, #searchTextInput, .searchFields .emby-input {
@@ -1117,14 +1117,14 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .skip-button, button.skip-button, #skipIntro { background: rgba(20,20,26,.88) !important; }
 .skinHeader, .MuiAppBar-root { -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; }
 
-/* Reflejo diagonal: solo existe mientras pasas el ratón (antes: un pseudo-elemento por tarjeta siempre) */
+/* Diagonal sheen: only appears on hover (previously, every card always had a pseudo-element) */
 .cardImageContainer::after { content: none !important; }
 .card:hover .cardImageContainer::after { content: "" !important; animation: nbShine .8s var(--nb-ease) forwards; transform: translateX(-120%); transition: none !important; }
 @keyframes nbShine { to { transform: translateX(120%); } }
 
-/* Entradas más rápidas: la navegación no espera a las animaciones.
-   Todas con fill «backwards»: al acabar no dejan transform puesto (un transform, aunque sea identidad,
-   cambia la referencia de los position:absolute/fixed de dentro → el póster de la ficha en móvil se descolocaba) */
+/* Faster entrance animations: navigation doesn't wait for them.
+   All use fill mode "backwards" so no transform remains when they finish. Even an identity transform
+   changes the containing block for position:absolute/fixed descendants, which displaced the item poster on mobile. */
 .homeSectionsContainer { animation: nbFade .25s ease backwards !important; }
 .itemsContainer.vertical-wrap { animation: none !important; }
 .searchResults .verticalSection { animation-duration: .25s !important; animation-delay: 0s !important; }
@@ -1143,22 +1143,22 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .mainDetailButtons > .detailButton:nth-child(n+5) { animation-delay: .12s !important; }
 .nbHero { animation-duration: .35s !important; }
 
-/* La portada no pinta las filas que están fuera de pantalla hasta acercarte */
+/* The home page doesn't render offscreen rows until you scroll close to them */
 .homeSectionsContainer > .verticalSection:nth-child(n+4) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 .detailVerticalSection:nth-child(n+3) { content-visibility: auto; contain-intrinsic-size: auto 380px; }
 
-/* «Ver más» de la sinopsis: pegado al texto, no suelto al otro extremo */
+/* Keep the synopsis "Show more" link next to the text, not at the far end */
 .itemDetailPage .overview-controls { justify-content: flex-start !important; margin-top: .4em; }
 .itemDetailPage .overview-expand { padding: .35em .9em !important; border-radius: 999px !important; font-size: .85em !important; font-weight: 600; color: var(--nb-a2) !important; background: rgba(var(--nb-a2-rgb),.08) !important; }
 .itemDetailPage .overview-expand:hover { background: rgba(var(--nb-a2-rgb),.16) !important; }
 
-/* Foco de teclado en menús: aro suave de acento en vez del recuadro blanco del navegador */
+/* Keyboard focus in menus: a subtle accent ring instead of the browser's white outline */
 .MuiMenuItem-root:focus-visible, .MuiMenuItem-root.Mui-focusVisible, .actionSheetMenuItem:focus-visible, .listItem:focus-visible {
   outline: none !important; background: rgba(var(--nb-a1-rgb),.16) !important; box-shadow: inset 0 0 0 1px rgba(var(--nb-a1-rgb),.55) !important;
 }
 
-/* Paneles anidados dentro de menús/desplegables (Filtro, Ordenar, Ajustes de vista…):
-   la regla general de .MuiPaper-root les daba fondo, borde y esquinas a cada opción → «cajas» sueltas */
+/* Panels nested inside menus/dropdowns (Filter, Sort, View settings…):
+   the general .MuiPaper-root rule gave each option its own background, border, and rounded corners, creating separate boxes */
 .MuiPopover-paper .MuiPaper-root, .MuiMenu-paper .MuiPaper-root, .MuiDrawer-paper .MuiPaper-root, .MuiDialog-paper .MuiAccordion-root {
   background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 10px !important; margin: 0 !important;
 }
@@ -1173,21 +1173,21 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .MuiPopover-paper .MuiAccordionDetails-root { padding: 0 8px 8px !important; }
 .MuiPopover-paper .MuiAccordionSummary-content { margin: 10px 0 10px 4px !important; }
 
-/* Opción activa en menús (orden elegido con su flecha, vista marcada con ✓) */
+/* Active menu option (selected sort order with its arrow, selected view marked with ✓) */
 .MuiMenu-paper .MuiMenuItem-root:has(svg[data-testid="ArrowUpwardIcon"], svg[data-testid="ArrowDownwardIcon"], svg[data-testid="CheckIcon"]),
 .MuiMenu-paper .MuiMenuItem-root.Mui-selected {
   background: rgba(var(--nb-a1-rgb),.16) !important; color: #fff !important; font-weight: 600;
 }
 .MuiMenu-paper .MuiMenuItem-root svg[data-testid="ArrowUpwardIcon"], .MuiMenu-paper .MuiMenuItem-root svg[data-testid="ArrowDownwardIcon"],
 .MuiMenu-paper .MuiMenuItem-root svg[data-testid="CheckIcon"] { color: var(--nb-a2) !important; }
-/* Casillas y radios de MUI con el acento */
+/* MUI checkboxes and radio buttons use the accent color */
 .MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked, .MuiSwitch-switchBase.Mui-checked { color: var(--nb-a1) !important; }
 .MuiCheckbox-root:not(.Mui-checked) { color: rgba(255,255,255,.45) !important; }
 .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--nb-a1) !important; opacity: .55 !important; }
 
-/* Póster de la ficha: efecto al pasar el ratón SIN cortes.
-   Se eleva la tarjeta entera (no solo la imagen), así no queda ninguna capa quieta detrás que parezca un margen cortado.
-   Mismas esquinas en todas las capas y sombra con extensión negativa (queda debajo, no oscurece las esquinas). */
+/* Item details poster: hover effect without clipping.
+   The whole card lifts (not just the image), so no layer stays behind and looks like a clipped margin.
+   All layers use the same corner radius, and the shadow has negative spread so it stays underneath without darkening the corners. */
 .itemDetailPage .detailImageContainer .cardScalable,
 .itemDetailPage .detailImageContainer .cardImageContainer,
 .itemDetailPage .detailImageContainer .cardPadder,
@@ -1204,10 +1204,10 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 }
 .itemDetailPage .detailImageContainer .cardScalable { box-shadow: none !important; background: transparent !important; }
 .itemDetailPage .detailImageContainer .cardPadder { box-shadow: none !important; }
-/* La tarjeta trae «contain: content» (recorta a su caja): al elevarse se cortaban los 6 px de arriba y la sombra.
-   En el póster de la ficha (uno solo, no afecta al rendimiento) se quita el recorte. */
+/* The card uses "contain: content" (clips to its box), which cut off the top 6 px and the shadow when it lifted.
+   Remove clipping on the item details poster (there's only one, so this doesn't affect performance). */
 .itemDetailPage .detailImageContainer .card { contain: none !important; overflow: visible !important; }
-/* aro de acento dentro del borde, con las mismas esquinas */
+/* accent ring inside the border, with the same corner radius */
 .itemDetailPage .detailImageContainer .cardScalable::after {
   display: block !important; border-radius: inherit !important; inset: 0 !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; transition: box-shadow .35s ease !important;
@@ -1219,8 +1219,8 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   .itemDetailPage .detailImageContainer .card:hover .cardBox { transform: none !important; }
 }
 
-/* Relleno gris de Jellyfin bajo las imágenes: en los bordes redondeados asomaba un filo oscuro.
-   Si la tarjeta tiene imagen, el relleno se vuelve transparente (sin imagen se queda: es el fondo del icono). */
+/* Jellyfin's gray background under images left a dark edge around the rounded corners.
+   Use a transparent background when the card has an image. Keep the background on cards without images to back the icon. */
 .cardScalable:has(> .cardImageContainer[style*="url"]) > .cardPadder,
 .cardScalable:has(.cardImageContainer[style*="url"]) .cardPadder { background-color: transparent !important; box-shadow: none !important; }
 @media (max-width: 700px) {
@@ -1228,14 +1228,14 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   .itemDetailPage .detailImageContainer .cardPadder, .itemDetailPage .detailImageContainer .cardBox { border-radius: 12px !important; }
 }
 
-/* Las tarjetas de Jellyfin traen «contain: content» (= layout + style + PAINT): el «paint» recorta todo a la caja
-   de la tarjeta, así que al elevarse 4 px al pasar el ratón se cortaba el borde superior y la sombra.
-   Se mantiene la contención completa en reposo (rendimiento) y se quita solo el recorte en la tarjeta activa. */
-/* Solo la tarjeta bajo el ratón pierde el recorte (todas a la vez hacían el scroll pesado en bibliotecas grandes). */
+/* Jellyfin cards use "contain: content" (= layout + style + PAINT). Paint containment clips everything to the card's box,
+   so lifting it 4 px on hover cut off the top edge and the shadow.
+   Keep full containment at rest for performance, and remove only the clipping on the active card. */
+/* Remove clipping only from the hovered card (doing it for every card slowed scrolling in large libraries). */
 .card:hover, .card:focus-within { contain: layout style !important; z-index: 2; }
 
-/* Compatibilidad: plugin Media Bar (Enhanced) reutiliza .detailButton/.btnPlay en sus
-   botones; se les devuelve su forma original (píldora «Reproducir» y círculos de 50px). */
+/* Compatibility: the Media Bar (Enhanced) plugin reuses .detailButton/.btnPlay for its
+   buttons. Restore their original shapes (a "Play" pill and 50px circles). */
 .button-container .detailButton.play-button {
   width: auto !important; height: auto !important; border-radius: 8px !important; margin: 0 !important;
   padding: 8px 16px !important; font-family: "Archivo Narrow", sans-serif !important;
@@ -1249,8 +1249,8 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 .button-container .detailButton.detail-button { color: #000 !important; }
 .button-container .detailButton:hover { transform: none !important; opacity: .8; }
 
-/* iOS (app de Jellyfin / WKWebView): el proceso web se caía y la portada recargaba en bucle.
-   Sin content-visibility, sin desenfoques de cristal, sin capa fija y sin zoom del carrusel. */
+/* iOS (Jellyfin app / WKWebView): the web process crashed and the home page kept reloading.
+   Disable content-visibility, glass blur, the fixed layer, and carousel zoom. */
 @supports (-webkit-touch-callout: none) {
   .homeSectionsContainer > .verticalSection, .detailVerticalSection { content-visibility: visible !important; contain-intrinsic-size: none !important; }
   *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

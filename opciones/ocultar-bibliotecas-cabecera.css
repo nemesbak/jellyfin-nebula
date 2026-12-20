@@ -1,5 +1,5 @@
-/* Oculta los accesos a bibliotecas de la barra superior de Jellyfin 12
-   (solo en la cabecera: las tarjetas de "Mis contenidos" siguen visibles). */
+/* Hide library shortcuts from the Jellyfin 12 top bar
+   (header only; the "My Media" cards stay visible). */
 .MuiAppBar-root [href^="#/movies"],
 .MuiAppBar-root [href^="#/tv"],
 .MuiAppBar-root [href^="#/homevideos"],

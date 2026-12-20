@@ -1,5 +1,5 @@
-/* Barra superior mínima: solo logo, búsqueda y usuario.
-   Equivale a las tres opciones de ocultar juntas. */
+/* Minimal top bar: logo, search, and user menu only.
+   Equivalent to using all three hide options together. */
 .MuiAppBar-root [href^="#/movies"],
 .MuiAppBar-root [href^="#/tv"],
 .MuiAppBar-root [href^="#/homevideos"],

@@ -1,6 +1,6 @@
-# Nebula — añade este servicio al docker-compose.yml donde tengas Jellyfin y/o Emby.
-# Busca solo todos los Jellyfin y Emby del equipo, les pone el carrusel y lo vuelve a poner tras
-# cada actualización. No hace falta cambiar nada: copia, pega y «docker compose up -d».
+# Nebula — add this service to the docker-compose.yml that runs Jellyfin and/or Emby.
+# It automatically finds Jellyfin and Emby installations, installs the carousel, and restores it after
+# updates. This service fetches the upstream files. For the local English carousel, see README.md.
 services:
   nebula:
     image: docker:cli
@@ -9,7 +9,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      - JELLYFIN_API_KEY=   # opcional: clave de API de Jellyfin → pone también el tema en «CSS personalizado»
-      - EMBY_API_KEY=       # opcional: lo mismo para Emby
-      - NEBULA_OPTIONS=     # opcional (Jellyfin): p. ej. cabecera-minima,acento-coral
+      - JELLYFIN_API_KEY=   # Optional: Jellyfin API key to add the theme to Custom CSS
+      - EMBY_API_KEY=       # Optional: Emby API key to add the theme to Custom CSS
+      - NEBULA_OPTIONS=     # Optional (Jellyfin): e.g. cabecera-minima,acento-coral
     entrypoint: ["sh", "-c", "apk add -q --no-cache bash curl && curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/inject-docker.sh | bash -s -- auto --watch"]

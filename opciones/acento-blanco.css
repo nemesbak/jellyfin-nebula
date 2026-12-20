@@ -1,7 +1,7 @@
-/* Color de acento: blanco. Cárgalo DESPUÉS del tema. */
+/* Accent color: white. Load it AFTER the theme. */
 :root {
   --nb-a1: #e5e7eb; --nb-a1-rgb: 229,231,235;
   --nb-a2: #ffffff; --nb-a2-rgb: 255,255,255;
   --nb-grad: linear-gradient(135deg, var(--nb-a1), var(--nb-a2));
-  --nb-on-accent: #111114;   /* texto oscuro: sobre blanco no se leería */
+  --nb-on-accent: #111114;   /* dark text: light text would be unreadable on white */
 }

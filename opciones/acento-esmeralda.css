@@ -1,4 +1,4 @@
-/* Color de acento: esmeralda. Cárgalo DESPUÉS del tema. */
+/* Accent color: emerald. Load it AFTER the theme. */
 :root {
   --nb-a1: #10b981; --nb-a1-rgb: 16,185,129;
   --nb-a2: #a3e635; --nb-a2-rgb: 163,230,53;

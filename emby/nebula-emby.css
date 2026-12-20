@@ -1,11 +1,11 @@
-/* Nebula para Emby 4.9/4.10 — https://github.com/nemesbak/jellyfin-nebula · MIT
-   Tema oscuro, redondeado y con cristal, a juego con Nebula para Jellyfin. */
+/* Nebula for Emby 4.9/4.10 — https://github.com/nemesbak/jellyfin-nebula · MIT
+   A dark theme with rounded corners and glass effects, matching Nebula for Jellyfin. */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ---------- Variables ---------- */
-/* Siempre oscuro: con el tema claro de Emby quedaba fondo oscuro con colores pensados para fondo blanco.
-   Son las variables del tema oscuro de Emby . */
+/* Always use dark colors: Emby's light theme left a dark background with colors meant for a white one.
+   These variables come from Emby's dark theme. */
 :root {
   --background-hue: 0 !important;
   --background-saturation: 0% !important;
@@ -66,7 +66,7 @@
   --nb-ease: cubic-bezier(.22,1,.36,1);
   --nb-radius: 14px;
 
-  /* Variables propias de Emby: fondo casi negro y acento violeta */
+  /* Emby-specific variables: near-black background and violet accent */
   --background-hue: 240 !important;
   --background-saturation: 8% !important;
   --background-lightness: 4.9% !important;
@@ -86,8 +86,8 @@
 
 /* ---------- Base ---------- */
 html, body, .skinBody { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
-/* Fondo con brillos de color directamente en <html>: en Emby el scroll va dentro de contenedores internos y la página
-   nunca se desplaza, así que no hace falta capa fija (una capa fija detrás de los scrollers bloqueaba el pintado). */
+/* Apply the colored background glows directly to <html>. In Emby, only the inner containers scroll, not the page,
+   so no fixed layer is needed (a fixed layer behind the scroll containers blocked painting). */
 html {
   background:
     radial-gradient(1100px 600px at 12% -10%, rgba(var(--nb-a1-rgb),.13), transparent 60%),
@@ -100,7 +100,7 @@ html {
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 99px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ---------- Cabecera de cristal ---------- */
+/* ---------- Glass header ---------- */
 .skinHeader.skinHeader-withBackground, .skinHeader.headerTop-withSectionTabs {
   background: rgba(11,11,13,.72) !important;
   backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
@@ -111,14 +111,14 @@ html {
 .headerUserButton img, .headerUserButton .headerUserButtonRound, .headerUserButton { border-radius: 50% !important; }
 .headerUserButton { box-shadow: 0 0 0 2px rgba(var(--nb-a1-rgb),.6); }
 
-/* Pestañas (Inicio / Favoritos / pestañas de biblioteca) como píldoras */
+/* Pill-shaped tabs (Home / Favorites / library tabs) */
 .emby-tab-button { border-radius: 999px !important; font-weight: 600 !important; transition: color .2s ease, background .2s ease; }
 .emby-tab-button:hover { color: #fff !important; }
 .emby-tabs-selected-background { border-radius: 999px !important; background: var(--nb-grad) !important; box-shadow: 0 6px 18px rgba(var(--nb-a1-rgb),.4); }
 .emby-tab-button-active { color: var(--nb-on-accent) !important; }
 .tabs-viewmenubar-backgroundcontainer { background: rgba(255,255,255,.04) !important; border-radius: 999px !important; padding: 3px !important; }
 
-/* ---------- Títulos de sección ---------- */
+/* ---------- Section titles ---------- */
 .sectionTitle { font-weight: 700 !important; letter-spacing: -.01em; }
 .sectionTitle-cards::before {
   content: ""; display: inline-block; vertical-align: -.12em; height: 1em; width: 4px; margin-right: .55em; border-radius: 4px; background: var(--nb-grad);
@@ -129,7 +129,7 @@ html {
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .emby-scrollbuttons-scrollbutton:hover { background: rgba(var(--nb-a1-rgb),.35) !important; }
 
-/* ---------- Tarjetas ---------- */
+/* ---------- Cards ---------- */
 .cardImageContainer, .cardContent, .cardImage, .cardOverlayContainer, .cardContent-background { border-radius: var(--nb-radius) !important; }
 .card .cardBox { transition: transform .35s var(--nb-ease) !important; }
 .card .cardContent { transition: box-shadow .35s ease !important; overflow: hidden; }
@@ -137,13 +137,13 @@ html {
 .card-hoverable:hover .cardContent {
   box-shadow: 0 18px 34px -14px rgba(0,0,0,.85), 0 10px 30px -14px rgba(var(--nb-a1-rgb),.6), inset 0 0 0 1.5px rgba(var(--nb-a1-rgb),.75) !important;
 }
-/* aro: Emby pinta la imagen encima del contenedor → el aro va en un pseudo-elemento por encima */
+/* ring: Emby paints the image over the container, so draw the ring on a pseudo-element above the image */
 .card .cardContent::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); transition: box-shadow .3s ease;
 }
 .card-hoverable:hover .cardContent::after { box-shadow: inset 0 0 0 1.5px rgba(var(--nb-a1-rgb),.8); }
-/* reflejo diagonal al pasar el ratón */
+/* diagonal sheen on hover */
 .card .cardContent::before {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
   background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
@@ -152,25 +152,25 @@ html {
 .card-hoverable:hover .cardContent::before { animation: nbShine .8s var(--nb-ease) forwards; }
 @keyframes nbShine { from { transform: translateX(-120%); opacity: 1; } to { transform: translateX(120%); opacity: 1; } }
 
-/* botones flotantes de la tarjeta */
+/* floating card buttons */
 .cardOverlayButton-fab, .cardOverlayFab-primary {
   background: rgba(15,15,20,.6) !important; border: 1px solid rgba(255,255,255,.14) !important; color: #fff !important;
   transition: transform .2s var(--nb-ease), background .2s ease !important;
 }
 .cardOverlayFab-primary:hover, .cardOverlayButton-fab:hover { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; transform: scale(1.1); }
 
-/* texto de la tarjeta a la izquierda, título más marcado */
+/* left-aligned card text with a bolder title */
 .cardText { text-align: left !important; justify-content: flex-start !important; padding-left: .2em !important; }
 .cardText-first { font-weight: 600 !important; color: var(--nb-text) !important; }
 .cardText-secondary { color: var(--nb-muted) !important; }
 
-/* indicadores: visto, contador, progreso */
+/* indicators: watched, count, and progress */
 .playedIndicator, .indicator.playedIndicator { background: #10b981 !important; border-radius: 50% !important; box-shadow: 0 4px 12px rgba(16,185,129,.45); }
 .countIndicator, .cardIndicators .countIndicator { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; border-radius: 999px !important; }
 .itemProgressBarForeground, .playbackProgress .itemProgressBarForeground { background: var(--nb-grad) !important; }
 .itemProgressBar { background: rgba(255,255,255,.15) !important; border-radius: 99px; overflow: hidden; }
 
-/* ---------- Botones ---------- */
+/* ---------- Buttons ---------- */
 .raised, .emby-button.raised, .detailButton {
   border-radius: 999px !important; font-weight: 600 !important;
   background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.1) !important;
@@ -183,7 +183,7 @@ html {
 }
 .btnPlay.detailButton:hover, .btnResume.detailButton:hover, .button-submit:hover { box-shadow: 0 14px 34px rgba(var(--nb-a2-rgb),.4) !important; transform: translateY(-2px); }
 .paper-icon-button-light:not(.headerButton) { border-radius: 50% !important; }
-/* botones redondos de icono (visto, favorito, borrar, más…): cristal discreto; el color se reserva para Reproducir */
+/* round icon buttons (watched, favorite, delete, more…): subtle glass styling; save the color for Play */
 .detailButton.fab, .fab.detailButton-autotext {
   background: rgba(255,255,255,.08) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.12) !important;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: none !important;
@@ -193,7 +193,7 @@ html {
 .btnPlaystate.playstatebutton-played .md-icon, .btnPlaystate[data-played="true"] .md-icon, .btnPlaystate-played .md-icon { color: #34d399 !important; }
 .button-link, a { transition: color .15s ease; }
 
-/* ---------- Ficha (película / serie) ---------- */
+/* ---------- Item details (movie / series) ---------- */
 .itemBackdrop { filter: saturate(1.1) brightness(.88); mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,.7) 60%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,.7) 60%, transparent 100%); }
 .detailMainContainerParent-fade { -webkit-mask-image: none; }
 .detailImageContainer-main .cardContent, .detailImageContainer .cardContent, .detailImageContainer img {
@@ -207,7 +207,7 @@ html {
 .overview-text, .itemOverview { line-height: 1.65 !important; color: #c9c9d3 !important; }
 .overview-expand, .btnExpand, .overview-text .button-link { color: var(--nb-a2) !important; font-weight: 600; }
 
-/* pistas de vídeo / audio / subtítulos */
+/* video / audio / subtitle tracks */
 .detailTrackSelect, .selectContainer-inline select, select.emby-select, .emby-select-withcolor {
   border-radius: 999px !important; background-color: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.12) !important;
   padding-left: 1em !important; font-weight: 600 !important; transition: background-color .2s ease, border-color .2s ease;
@@ -215,28 +215,28 @@ html {
 .detailTrackSelect:hover, select.emby-select:hover { background-color: rgba(var(--nb-a1-rgb),.18) !important; border-color: rgba(var(--nb-a1-rgb),.5) !important; }
 .trackSelectionFieldContainer .selectLabel, .trackSelectionFieldContainer label { color: var(--nb-muted) !important; font-size: .8em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 
-/* reparto en círculos (Emby usa tarjetas verticales: se hacen cuadradas y redondas) */
+/* circular cast portraits (Emby uses portrait cards; make them square, then round them) */
 .peopleSection .cardContent.cardPadder-portrait, .peopleSection .cardOverlayContainer.cardPadder-portrait, .castSection .cardContent.cardPadder-portrait, .castSection .cardOverlayContainer.cardPadder-portrait { padding-bottom: 100% !important; height: 0 !important; }
 .peopleSection .cardContent, .peopleSection .cardOverlayContainer, .peopleSection .cardImage, .castSection .cardContent, .castSection .cardOverlayContainer, .castSection .cardImage { border-radius: 50% !important; }
 .peopleSection .card-hoverable:hover .cardBox, .castSection .card-hoverable:hover .cardBox { transform: translateY(-3px) !important; }
 .peopleSection .cardText, .castSection .cardText { text-align: center !important; justify-content: center !important; padding-left: 0 !important; }
 
-/* chips de géneros / etiquetas / estudios */
+/* genre / tag / studio chips */
 .itemGenres a, .itemTags a, .itemStudios a, .detailTextContainer .button-link.secondaryText {
   border-radius: 999px; padding: .15em .7em; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
 }
 
-/* lista de episodios / pistas */
+/* episode / track list */
 .listItem { border-radius: 14px !important; transition: background .15s ease; }
 .listItemImage, .listItemImage img { border-radius: 10px !important; }
 
-/* ---------- Menús, diálogos y formularios ---------- */
+/* ---------- Menus, dialogs, and forms ---------- */
 .actionSheet, .dialog, .formDialog, .dialog-fixedSize, .focuscontainer.dialog {
   border-radius: 18px !important; border: 1px solid rgba(255,255,255,.08) !important;
   background: rgba(18,18,24,.92) !important; box-shadow: 0 30px 80px rgba(0,0,0,.7) !important;
   backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
-/* menús y diálogos sin oscurecer ni desenfocar la página: el fondo sigue igual */
+/* menus and dialogs don't dim or blur the page, leaving the background unchanged */
 .dialogBackdropOpened { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .actionSheetMenuItem, .listItem-button { border-radius: 10px !important; }
 .formDialogHeader { border-bottom: 1px solid var(--nb-line) !important; }
@@ -246,13 +246,13 @@ html {
 .emby-input:focus, .emby-textarea:focus { border-color: rgba(var(--nb-a1-rgb),.7) !important; box-shadow: 0 0 0 4px rgba(var(--nb-a1-rgb),.18) !important; }
 .emby-checkbox:checked + .checkboxLabel::before, .emby-checkbox:checked + span::before { background: var(--nb-grad) !important; border-color: transparent !important; }
 
-/* menú lateral */
+/* side menu */
 .mainDrawer { background: rgba(14,14,18,.94) !important; backdrop-filter: blur(20px); border-right: 1px solid var(--nb-line); }
 .navMenuOption { border-radius: 12px !important; margin: 1px 8px !important; }
 .navMenuOption:hover { background: rgba(255,255,255,.06) !important; }
 .navMenuOption-selected { background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.3), rgba(var(--nb-a2-rgb),.14)) !important; }
 
-/* ---------- Reproductor ---------- */
+/* ---------- Player ---------- */
 .videoOsdBottom .btnPause, .osdPlayPauseButton, .videoOsd-btnPause { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; border-radius: 50% !important; }
 .emby-slider-background-lower, .mdl-slider-background-lower { background: var(--nb-grad) !important; }
 .mdl-slider::-webkit-slider-thumb, .emby-slider::-webkit-slider-thumb { background: var(--nb-a2) !important; box-shadow: 0 0 10px rgba(var(--nb-a2-rgb),.75) !important; border: 2px solid #fff !important; }
@@ -262,7 +262,7 @@ html {
 .card[data-type="User"] .cardBox { border-radius: 50% !important; overflow: hidden; transition: transform .25s var(--nb-ease), box-shadow .25s var(--nb-ease) !important; }
 .card[data-type="User"]:hover .cardBox { transform: scale(1.08) !important; box-shadow: 0 0 0 3px var(--nb-a1), 0 12px 30px rgba(var(--nb-a1-rgb),.5) !important; }
 
-/* ---------- Carrusel destacado (nebula-home.js) ---------- */
+/* ---------- Featured carousel (nebula-home.js) ---------- */
 .nbHero {
   position: relative; margin-top: .8em !important; height: var(--nb-hero-height, min(68vh, 640px)); min-height: 380px; margin: 0 3.3% 1.6em; border-radius: 24px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); isolation: isolate;
@@ -329,34 +329,34 @@ html {
 .videoOsdBottom :focus-visible, .osdHeader :focus-visible { outline: none !important; box-shadow: 0 0 0 2px rgba(var(--nb-a2-rgb),.7) !important; }
 .videoOsdBottom :focus:not(:focus-visible) { outline: none !important; }
 
-/* ====================== v6: episodios, login, móvil ====================== */
+/* ====================== v6: episodes, login, mobile ====================== */
 
-/* Ficha de temporada/episodio: si hay logo, se oculta también el nombre de la serie */
+/* Season / episode details: if a logo is available, also hide the series name */
 @media (min-width: 901px) { .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName { display: none !important; } }
 .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h3.itemName { font-size: 1.25em !important; font-weight: 700 !important; color: var(--nb-text) !important; }
 
 
-/* ajustes del carrusel para Emby: iconos de Emby y márgenes como las secciones.
-   Sin backdrop-filter dentro del carrusel: en el contenedor de scroll de Emby el desenfoque sobre el fondo animado
-   bloqueaba el pintado (se congelaba). Fondos semitransparentes en su lugar. */
+/* Carousel tweaks for Emby: use Emby icons and match section margins.
+   Avoid backdrop-filter inside the carousel: blurring the animated background in Emby's scroll container
+   blocked painting and caused freezes. Use translucent backgrounds instead. */
 .nbHero--emby, .nbHero--emby * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .nbHero--emby .nbHero-btn:not(.nbHero-btn--main) { background: rgba(20,20,26,.6) !important; }
 .nbHero--emby .nbHero-nav { background: rgba(20,20,26,.7) !important; }
 .nbHero--emby .nbHero-chip { background: rgba(20,20,26,.55) !important; }
-/* sin zoom lento del fondo (Ken Burns): en el scroller de Emby esa transformación larga sobre una imagen grande atascaba el pintado */
+/* no slow background zoom (Ken Burns): running that long transform on a large image blocked painting in Emby's scroll container */
 .nbHero--emby .nbHero-bg, .nbHero--emby .nbHero-slide.is-active .nbHero-bg { transform: none !important; transition: none !important; }
 .nbHero--emby { margin-left: 0 !important; margin-right: 0 !important; }
 .nbHero--emby .nbHero-ico { font-size: 1.35em; line-height: 1; }
 .nbHero--emby .nbHero-nav .nbHero-ico { font-size: 1.8em; }
 .view-home-home .sections > .nbHero { margin: .4em var(--nb-hero-side, 3.3%) 1.4em !important; }
 
-/* ---------- Movimiento reducido: casi instantáneo, NUNCA «none» (Emby espera el fin de las animaciones) ---------- */
-/* barra inferior del móvil: sin la píldora de degradado (tapaba el texto), activo en color de acento */
+/* ---------- Reduced motion: near-instant animations, NEVER "none" (Emby waits for animations to finish) ---------- */
+/* mobile bottom bar: remove the gradient pill (it covered the text) and use the accent color for the active item */
 .dockedtabs .emby-tabs-selected-background { display: none !important; }
 .dockedtabs-tab-button.emby-tab-button-active, .dockedtabs-tab-button.emby-tab-button-active * { color: var(--nb-a2) !important; }
-/* buscador: Emby lo sube con margen negativo y queda bajo la cabecera de cristal */
+/* search box: Emby moves it up with a negative margin, leaving it under the glass header */
 .searchFields { margin-top: .75em !important; }
-/* reproductor: spinner, botón central, pestañas del OSD, barra */
+/* player: spinner, center button, OSD tabs, bar */
 .mdl-spinner__circle { border-color: rgb(var(--nb-a1-rgb)) !important; border-bottom-color: transparent !important; border-right-color: transparent !important; }
 .videoOsd-btnPause { width: 3em !important; height: 3em !important; box-shadow: 0 6px 20px rgba(var(--nb-a1-rgb),.45) !important; }
 .videoOsd-btnPause .md-icon { color: var(--nb-on-accent) !important; }
@@ -367,10 +367,10 @@ html {
 .videoOsdPositionSlider + .emby-slider-background, .emby-slider-background { border-radius: 99px !important; }
 .videoOsdBottom-video { background: linear-gradient(to top, rgba(8,8,12,.9), rgba(8,8,12,.55) 60%, transparent) !important; }
 
-/* Emby pone «contain: paint» en cada tarjeta y recorta la elevación, el aro y la sombra: se quita solo en la tarjeta con el ratón encima */
+/* Emby applies "contain: paint" to every card, clipping the lift, ring, and shadow. Remove it only from the hovered card. */
 .card:hover, .card:focus-within { contain: inline-size layout style !important; z-index: 2; }
-/* ===== pulido de efectos ===== */
-/* botones de la ficha: transición suave, elevación, pulsación y color por acción */
+/* ===== effect refinements ===== */
+/* item detail buttons: subtle transitions, lift, press feedback, and color by action */
 .detailButton, .raised, .emby-button.raised, .nbHero-btn, .headerButton, .videoosd-tab-button, .emby-tab-button {
   transition: transform .22s var(--nb-ease), box-shadow .25s var(--nb-ease), background-color .2s, border-color .2s, color .2s, filter .2s !important;
 }
@@ -391,27 +391,27 @@ html {
 .detailButton.fab.btnPlaystate:hover .md-icon { color: #34d399 !important; }
 .detailButton.fab.btnDeleteItem:hover { background: rgba(239,68,68,.18) !important; border-color: rgba(239,68,68,.5) !important; box-shadow: 0 8px 22px rgba(239,68,68,.28) !important; }
 .detailButton.fab.btnDeleteItem:hover .md-icon { color: #f87171 !important; }
-/* ficha: aire bajo la cabecera de cristal */
+/* item details: space under the glass header */
 @media (min-width: 901px) { .itemView .detailMainContainer, .itemView .detailImageContainer { margin-top: 1.4em !important; } }
-/* reparto: aro de acento al pasar */
+/* cast: accent ring on hover */
 .peopleSection .cardContent { transition: box-shadow .25s var(--nb-ease) !important; }
 .peopleSection .card-hoverable:hover .cardContent { box-shadow: 0 0 0 2px rgba(var(--nb-a1-rgb),.8), 0 10px 26px rgba(var(--nb-a1-rgb),.35) !important; }
-/* cabecera: botones con brillo de acento */
+/* header: buttons with an accent glow */
 .headerButton:hover, .skinHeader .paper-icon-button-light:hover { background: rgba(var(--nb-a1-rgb),.18) !important; color: #fff !important; }
 .headerUserButton:hover { box-shadow: 0 0 0 2px rgba(var(--nb-a2-rgb),.8), 0 0 18px rgba(var(--nb-a1-rgb),.5) !important; }
-/* menú lateral: activo con el degradado suave, no violeta plano */
+/* side menu: subtle gradient for the active item instead of flat violet */
 .navMenuOption-selected .listItem-content, .navMenuOption-selected .navMenuOption-listItem-content {
   background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.42), rgba(var(--nb-a2-rgb),.18)) !important; border-radius: 12px !important;
   box-shadow: inset 0 0 0 1px rgba(var(--nb-a1-rgb),.45) !important;
 }
 .navMenuOption .listItem-content { border-radius: 12px !important; transition: background-color .2s !important; }
-/* interruptores y casillas con el degradado */
+/* switches and checkboxes use the gradient */
 .emby-toggle:checked ~ .toggleSwitch { background: var(--nb-grad) !important; box-shadow: 0 0 12px rgba(var(--nb-a1-rgb),.4) !important; }
 .emby-select:focus, .emby-input:focus { box-shadow: 0 0 0 2px rgba(var(--nb-a1-rgb),.55) !important; }
-/* tarjetas: botón de reproducir del hover con resplandor */
+/* cards: glow on the Play button shown on hover */
 .cardOverlayFab-primary:hover, .cardOverlayButton-fab:hover { box-shadow: 0 8px 24px rgba(var(--nb-a1-rgb),.5) !important; }
 
-/* selectores de pista de la ficha (Vídeo, Audio, Subtítulos): píldora de cristal con el nombre pequeño y el valor entero */
+/* item detail track selectors (Video, Audio, Subtitles): glass pills with a small label and the full value */
 .trackSelections { gap: .5em .55em !important; }
 .trackSelections .selectContainer-inline { margin: 0 !important; max-width: 100%; }
 .trackSelections .selectLabel-inline {
@@ -439,7 +439,7 @@ html {
 .trackSelections .selectLabel-inline:has(.emby-select-wrapper-inline-disabled):hover { background: rgba(255,255,255,.07); border-color: var(--nb-line); box-shadow: none; }
 .trackSelections .emby-select-wrapper-inline-disabled select.detailTrackSelect { padding-right: 0 !important; color: var(--nb-muted) !important; }
 .trackSelections .selectLabel-inline:focus-within { box-shadow: 0 0 0 2px rgba(var(--nb-a1-rgb),.55); }
-/* selectores con icono en vez del nombre, a la altura de los botones de la ficha */
+/* selectors use icons instead of labels and line up with the item detail buttons */
 .trackSelections .selectLabel-inline { min-height: 2.5rem; padding: .3rem .75rem .3rem .7rem !important; gap: .45rem; }
 .trackSelections .selectLabelText-inline { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .trackSelections .selectLabel-inline::before {
@@ -452,8 +452,8 @@ html {
 .selectSourceContainer .selectLabel-inline::before { content: "video_library"; }
 .trackSelections .selectLabel-inline:hover::before { color: #fff; }
 .trackSelections select.detailTrackSelect { font-size: .92rem !important; }
-/* listas (tareas, ajustes, búsquedas): un solo recuadro al pasar, con tinte de acento */
-/* resaltado de listas y menús: Emby lo pinta en ::before; se tiñe ese mismo para que haya un solo recuadro */
+/* lists (tasks, settings, search): one accent-tinted highlight on hover */
+/* list and menu highlights: Emby draws them in ::before; tint that pseudo-element so there's only one highlight */
 .listItem-content-bg, .listItem.listItem:focus .listItem-content-bg, .listItem.listItem:focus-visible .listItem-content-bg { background: transparent !important; }
 .listItem-content-bg::before { border-radius: 12px !important; inset: 0 !important; }
 .listItem-hoverable:not(.navMenuOption):hover .listItem-content-bg::before { background: rgba(var(--nb-a1-rgb),.14) !important; opacity: 1 !important; }
@@ -461,8 +461,8 @@ html {
   background: linear-gradient(135deg, rgba(var(--nb-a1-rgb),.35), rgba(var(--nb-a2-rgb),.15)) !important; border-color: transparent !important; opacity: 1 !important;
 }
 .listItem:not(.navMenuOption):focus .listItem-content-bg, .listItem:not(.navMenuOption):focus .listItem-content-bg * { color: #fff !important; }
-/* ===== móvil ===== */
-/* botones con texto debajo (Visto, Favorito…): sin caja; el icono va en un círculo de cristal */
+/* ===== mobile ===== */
+/* buttons with text below (Watched, Favorite…): no box; the icon sits in a glass circle */
 @media (max-width: 900px) {
   .detailButton.fab.detailButton-autotext { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 14px !important; min-width: 4.4em; }
   .detailButton.fab.detailButton-autotext .detailButton-autotext-icon {
@@ -475,7 +475,7 @@ html {
   .btnUserRating .ratingbutton-icon-withrating { background: rgba(251,113,133,.16) !important; border-color: rgba(251,113,133,.45) !important; }
   .btnPlaystate .playstatebutton-icon-played { background: rgba(52,211,153,.14) !important; border-color: rgba(52,211,153,.45) !important; }
 }
-/* móvil: los menús a pantalla completa de Emby, como hoja inferior ajustada al contenido */
+/* mobile: turn Emby's full-screen menus into bottom sheets that fit their contents */
 .dialog-fullscreen-lowres:has(> .actionSheetScroller) {
   min-height: 0 !important; height: auto !important; top: auto !important; bottom: 0 !important;
   border-radius: 22px 22px 0 0 !important; padding: 14px 0 calc(8px + env(safe-area-inset-bottom, 0px)) !important;
@@ -484,16 +484,16 @@ html {
 .dialog-fullscreen-lowres:has(> .actionSheetScroller)::before {
   content: ""; position: absolute; top: 6px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(255,255,255,.22);
 }
-/* sin fondo oscuro detrás, el menú lateral y los menús flotantes se separan con sombra */
+/* no dark overlay; use a shadow to set off the side menu and popup menus */
 .mainDrawer { box-shadow: 12px 0 40px rgba(0,0,0,.6) !important; }
 .actionSheet, .dialog:not(.dockedtabs):not(.dialog-fullscreen) { box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px var(--nb-line) !important; }
-/* móvil: pestañas del reproductor en una sola fila deslizable, no en tres líneas */
+/* mobile: put the player tabs in a single scrollable row instead of wrapping to three lines */
 @media (max-width: 600px) {
   .videoosd-tabsslider { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; gap: .2em; }
   .videoosd-tabsslider::-webkit-scrollbar { display: none; }
   .videoosd-tabsslider .videoosd-tab-button { flex-shrink: 0 !important; white-space: nowrap !important; padding: .4em .85em !important; margin: 0 !important; }
 }
-/* pantallas táctiles: el «hover» se queda pegado tras tocar, así que nada de elevar ni girar; solo la pulsación */
+/* touchscreens: hover sticks after a tap, so skip the lift and rotation and keep only the press feedback */
 @media (hover: none) {
   .card-hoverable:hover .cardBox, .detailButton:hover, .raised:hover, .nbHero-btn:hover, .detailButton.fab:hover .md-icon { transform: none !important; }
   .card-hoverable:hover .cardContent::before { animation: none !important; }

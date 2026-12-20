@@ -1,25 +1,25 @@
-/* Nebula — carrusel destacado en la portada de Jellyfin.
-   Se carga desde index.html (ver install/inject-docker.sh). Solo lee la API con la sesión del usuario.
-   SOLO carrusel: el tema es CSS puro; aquí no se tocan menús, diálogos, panel ni ajustes del usuario. */
+/* Nebula — featured carousel on the Jellyfin home page.
+   Loaded from index.html (see install/inject-docker.sh). Reads from the API using the current user's session.
+   Carousel only: the theme is pure CSS. This script does not change menus, dialogs, the dashboard, or user settings. */
 (function () {
   'use strict';
-  /* La app de Jellyfin para iOS (WKWebView) puede entrar en un bucle de recargas con el carrusel: en iOS no se carga. */
+  /* Skip the carousel on iOS to avoid a reload loop in Jellyfin's WKWebView. */
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return;
-  /* Ajustes: se leen de variables CSS (ponlas en «CSS personalizado», ver README) o de window.NebulaHero.
-     Ejemplo:  :root { --nb-hero-count: 10; --nb-hero-source: toprated; --nb-hero-library: "Películas"; } */
+  /* Settings come from CSS variables (set them in Custom CSS; see the README) or from window.NebulaHero.
+     Example: :root { --nb-hero-count: 10; --nb-hero-source: toprated; --nb-hero-library: "Movies"; } */
   var DEF = {
-    count: 8,                 // títulos en el carrusel (0 = sin carrusel)
-    interval: 8,              // segundos entre diapositivas (0 = sin autoavance)
+    count: 8,                 // Titles in the carousel (0 = no carousel)
+    interval: 8,              // Seconds between slides (0 = no automatic advance)
     source: 'recent',         // recent | random | toprated | favorites
-    types: 'Movie,Series',    // Movie, Series o ambos
-    library: '',              // nombre(s) de biblioteca separados por coma; vacío = todas
-    days: 120,                // solo añadidos en los últimos N días (source=recent); 0 = sin límite
-    unwatched: 1,             // 1 = solo no vistos
-    logo: 1,                  // 1 = solo títulos con logo; 0 = también sin logo (muestra el nombre)
+    types: 'Movie,Series',    // Movie, Series, or both
+    library: '',              // Comma-separated library names; empty = all libraries
+    days: 120,                // Added in the past N days (source=recent); 0 = no limit
+    unwatched: 1,             // 1 = unwatched only
+    logo: 1,                  // 1 = require a logo; 0 = show the name when there is no logo
     overview: 1, genres: 1, rating: 1,
-    buttons: 1,               // botones «Ver ahora» / «Más info»
-    play: 1,                  // 1 = «Ver ahora» reproduce directamente
-    skip: ''                  // ids de usuario sin carrusel, separados por coma
+    buttons: 1,               // Show the Play now and More info buttons
+    play: 1,                  // 1 = Play now starts playback directly
+    skip: ''                  // Comma-separated IDs of users who should not see the carousel
   };
   var cache = null, cacheKey = null, cacheAt = 0;
 
@@ -34,7 +34,7 @@
   }
 
   function api() { return window.ApiClient; }
-  // Sin carrusel: usuarios de --nb-hero-skip y quien desactivó el CSS del servidor en sus ajustes (saldría sin estilos)
+  // Hide the carousel for users in --nb-hero-skip and users who disabled server CSS (the carousel would be unstyled).
   function excluido(c) {
     var uid = api().getCurrentUserId(), limpio = function (x) { return String(x).replace(/[-\s]/g, '').toLowerCase(); };
     try { if (localStorage.getItem(uid + '-disableCustomCss') === 'true') return true; } catch (e) {}
@@ -51,12 +51,12 @@
     var want = c.library.split(',').map(function (x) { return x.trim().toLowerCase(); });
     return api().getJSON(api().getUrl('Users/' + uid + '/Views')).then(function (r) {
       var ids = (r.Items || []).filter(function (v) { return want.indexOf((v.Name || '').toLowerCase()) >= 0; }).map(function (v) { return v.Id; });
-      if (!ids.length) console.warn('[NebulaHero] no encuentro la biblioteca', c.library);
+      if (!ids.length) console.warn('[NebulaHero] Could not find the library:', c.library);
       return ids.length ? ids : [null];
     });
   }
 
-  // nota para «toprated»: media de público y crítica; sin nota de crítica (títulos con pocos votos) penaliza
+  // The toprated score averages community and critic ratings; titles without a critic rating are ranked lower.
   function nota(i) { var p = i.CommunityRating || 0; return i.CriticRating ? (p + i.CriticRating / 10) / 2 : p - 2; }
 
   function cargar(c) {
@@ -81,11 +81,11 @@
         if (desde && i.DateCreated && Date.parse(i.DateCreated) < desde) return false;
         return i.BackdropImageTags && i.BackdropImageTags.length && (!c.logo || (i.ImageTags && i.ImageTags.Logo));
       });
-      // recent: mezcla priorizando nota alta; toprated: por nota; random/favorites: al azar
+      // recent: shuffle with a bias toward higher ratings; toprated: sort by score; random/favorites: shuffle.
       if (c.source === 'toprated') items.sort(function (x, y) { return nota(y) - nota(x); });
       else if (c.source === 'recent') { items.forEach(function (i) { i._p = (i.CommunityRating || 0) + Math.random() * 3; }); items.sort(function (x, y) { return y._p - x._p; }); }
       else items.sort(function () { return Math.random() - .5; });
-      // el mismo título en dos bibliotecas (HD y 4K) sale una sola vez
+      // Show a title only once if it appears in two libraries (such as HD and 4K).
       var vistos = {};
       items = items.filter(function (i) {
         var pid = i.ProviderIds || {}, k = i.Type + '|' + (pid.Tmdb || pid.tmdb || i.Name + '|' + i.ProductionYear);
@@ -105,7 +105,7 @@
     el.className = 'nbHero';
     el.innerHTML =
       '<div class="nbHero-slides">' + items.map(function (i, n) {
-        var meta = [i.ProductionYear, i.Type === 'Series' ? (i.ChildCount ? i.ChildCount + (i.ChildCount === 1 ? ' temporada' : ' temporadas') : 'Serie') : dur(i.RunTimeTicks), i.OfficialRating]
+        var meta = [i.ProductionYear, i.Type === 'Series' ? (i.ChildCount ? i.ChildCount + (i.ChildCount === 1 ? ' season' : ' seasons') : 'Series') : dur(i.RunTimeTicks), i.OfficialRating]
           .filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
         if (c.rating && i.CommunityRating) meta += '<span class="nbHero-star">★ ' + i.CommunityRating.toFixed(1) + '</span>';
         var gen = (c.genres ? i.Genres || [] : []).slice(0, 3).map(function (g) { return '<span class="nbHero-chip">' + esc(g) + '</span>'; }).join('');
@@ -119,17 +119,17 @@
             '<div class="nbHero-genres">' + gen + '</div>' +
             (c.overview ? '<p class="nbHero-overview">' + esc(i.Overview) + '</p>' : '') +
             (!c.buttons ? '' : '<div class="nbHero-actions">' +
-              '<a class="nbHero-btn nbHero-btn--main" data-play="' + i.Id + '" href="' + url + '"><span class="material-icons">play_arrow</span>Ver ahora</a>' +
-              '<a class="nbHero-btn" href="' + url + '"><span class="material-icons">info_outline</span>Más info</a>' +
+              '<a class="nbHero-btn nbHero-btn--main" data-play="' + i.Id + '" href="' + url + '"><span class="material-icons">play_arrow</span>Play now</a>' +
+              '<a class="nbHero-btn" href="' + url + '"><span class="material-icons">info_outline</span>More info</a>' +
             '</div>') +
           '</div></article>';
       }).join('') + '</div>' +
-      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-prev" aria-label="Anterior"><span class="material-icons">chevron_left</span></button>' +
-      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-next" aria-label="Siguiente"><span class="material-icons">chevron_right</span></button>' +
-      '<div class="nbHero-dots">' + items.map(function (_, n) { return '<button type="button" tabindex="-1" class="nbHero-dot' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '" aria-label="Ir a ' + (n + 1) + '"><i></i></button>'; }).join('') + '</div>';
+      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-prev" aria-label="Previous slide"><span class="material-icons">chevron_left</span></button>' +
+      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-next" aria-label="Next slide"><span class="material-icons">chevron_right</span></button>' +
+      '<div class="nbHero-dots">' + items.map(function (_, n) { return '<button type="button" tabindex="-1" class="nbHero-dot' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '" aria-label="Go to slide ' + (n + 1) + '"><i></i></button>'; }).join('') + '</div>';
 
     var actual = 0, timer = null, slides = el.querySelectorAll('.nbHero-slide'), dots = el.querySelectorAll('.nbHero-dot');
-    // las imágenes se piden al llegar a cada título (y la del siguiente), no todas de golpe
+    // Load images for the current and next slides instead of fetching them all at once.
     function pedir(n) {
       var s = slides[(n + slides.length) % slides.length], bg = s.querySelector('[data-bg]'), lg = s.querySelector('[data-src]');
       if (bg) { bg.style.backgroundImage = 'url("' + bg.getAttribute('data-bg') + '")'; bg.removeAttribute('data-bg'); }
@@ -151,9 +151,9 @@
     el.querySelector('.nbHero-next').onclick = function () { ir(actual + 1); play(); };
     dots.forEach(function (d) { d.onclick = function () { ir(+d.dataset.i); play(); }; });
     function pausa() { stop(); el.classList.add('is-paused'); }
-    // en táctil el navegador simula «mouseenter» al tocar y el carrusel se quedaba parado: solo con ratón de verdad
+    // Touch browsers can simulate mouseenter on tap and leave the carousel paused; only pause on hover-capable devices.
     if (window.matchMedia && matchMedia('(hover: hover)').matches) { el.addEventListener('mouseenter', pausa); el.addEventListener('mouseleave', play); }
-    // con mando o teclado no se cambia de título mientras el foco está en sus botones
+    // Keep the current slide while its buttons have keyboard or remote-control focus.
     el.addEventListener('focusin', pausa); el.addEventListener('focusout', play);
     var x0 = null;
     el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -165,7 +165,7 @@
     return el;
   }
 
-  var montando = false, fuera = null;   // fuera: usuario ya comprobado como excluido
+  var montando = false, fuera = null;   // fuera tracks the ID of a user already found to be excluded.
   function montar() {
     if (!enHome() || !api() || !api().getCurrentUserId || !api().getCurrentUserId()) return;
     var page = document.querySelector('.homePage:not(.hide)');
@@ -182,7 +182,7 @@
     }).catch(function (e) { montando = false; console.warn('[NebulaHero]', e); });
   }
 
-  // «Ver ahora»: al llegar a la ficha pulsa su botón de reproducir una sola vez
+  // Play now: click the item's Play button once when its details page opens.
   function autoplay() {
     var id; try { id = sessionStorage.getItem('nbAutoplay'); } catch (e) { return; }
     if (!id || location.hash.indexOf('id=' + id) < 0) return;
@@ -195,7 +195,7 @@
   var pend = false;
   new MutationObserver(function () {
     if (pend) return; pend = true;
-    // en segundo plano no hay fotogramas (rAF congelado): usamos un temporizador
+    // requestAnimationFrame pauses in background tabs, so use a timer there.
     (document.hidden ? function (f) { setTimeout(f, 50); } : requestAnimationFrame)(function () { pend = false; if (enHome()) montar(); else autoplay(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener('hashchange', montar);

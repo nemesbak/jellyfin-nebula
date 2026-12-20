@@ -1,6 +1,6 @@
-/* Nebula para Emby — carrusel destacado en la portada.
-   Se carga desde index.html (ver install/inject-docker.sh --emby). Solo lee la API con la sesión del usuario.
-   Mismos ajustes que la versión de Jellyfin: variables --nb-hero-* en «CSS personalizado» o window.NebulaHero. */
+/* Nebula for Emby — featured carousel on the home page.
+   Loaded from index.html (see install/inject-docker.sh). Reads from the API using the current user's session.
+   Uses the same settings as Jellyfin: --nb-hero-* variables in Custom CSS or in window.NebulaHero. */
 (function () {
   'use strict';
   var DEF = {
@@ -20,7 +20,7 @@
   }
 
   function api() { return window.ApiClient; }
-  // portada de Emby: #!/home (sin pestaña de favoritos)
+  // Emby home page: #!/home (excluding the Favorites tab).
   function enHome() { return /^#!?\/home(\?|$)/.test(location.hash) && !/[?&]tab=[1-9]/.test(location.hash); }
   function vistaHome() {
     return document.querySelector('.view-home-home:not(.page-hidden):not(.hide)');
@@ -35,7 +35,7 @@
     var want = c.library.split(',').map(function (x) { return x.trim().toLowerCase(); });
     return api().getJSON(api().getUrl('Users/' + uid + '/Views')).then(function (r) {
       var ids = (r.Items || []).filter(function (v) { return want.indexOf((v.Name || '').toLowerCase()) >= 0; }).map(function (v) { return v.Id; });
-      if (!ids.length) console.warn('[NebulaHero] no encuentro la biblioteca', c.library);
+      if (!ids.length) console.warn('[NebulaHero] Could not find the library:', c.library);
       return ids.length ? ids : [null];
     });
   }
@@ -68,7 +68,7 @@
       if (c.source === 'toprated') items.sort(function (x, y) { return nota(y) - nota(x); });
       else if (c.source === 'recent') { items.forEach(function (i) { i._p = (i.CommunityRating || 0) + Math.random() * 3; }); items.sort(function (x, y) { return y._p - x._p; }); }
       else items.sort(function () { return Math.random() - .5; });
-      // el mismo título en dos bibliotecas (HD y 4K) sale una sola vez
+      // Show a title only once if it appears in two libraries (such as HD and 4K).
       var vistos = {};
       items = items.filter(function (i) {
         var pid = i.ProviderIds || {}, k = i.Type + '|' + (pid.Tmdb || pid.tmdb || i.Name + '|' + i.ProductionYear);
@@ -89,7 +89,7 @@
     el.className = 'nbHero nbHero--emby';
     el.innerHTML =
       '<div class="nbHero-slides">' + items.map(function (i, n) {
-        var meta = [i.ProductionYear, i.Type === 'Series' ? (i.ChildCount ? i.ChildCount + (i.ChildCount === 1 ? ' temporada' : ' temporadas') : 'Serie') : dur(i.RunTimeTicks), i.OfficialRating]
+        var meta = [i.ProductionYear, i.Type === 'Series' ? (i.ChildCount ? i.ChildCount + (i.ChildCount === 1 ? ' season' : ' seasons') : 'Series') : dur(i.RunTimeTicks), i.OfficialRating]
           .filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
         if (c.rating && i.CommunityRating) meta += '<span class="nbHero-star">★ ' + i.CommunityRating.toFixed(1) + '</span>';
         var gen = (c.genres ? i.Genres || [] : []).slice(0, 3).map(function (g) { return '<span class="nbHero-chip">' + esc(g) + '</span>'; }).join('');
@@ -103,17 +103,17 @@
             '<div class="nbHero-genres">' + gen + '</div>' +
             (c.overview ? '<p class="nbHero-overview">' + esc(i.Overview) + '</p>' : '') +
             (!c.buttons ? '' : '<div class="nbHero-actions">' +
-              '<a class="nbHero-btn nbHero-btn--main" data-play="' + i.Id + '" href="' + url + '">' + icono('play_arrow') + 'Ver ahora</a>' +
-              '<a class="nbHero-btn" href="' + url + '">' + icono('info') + 'Más info</a>' +
+              '<a class="nbHero-btn nbHero-btn--main" data-play="' + i.Id + '" href="' + url + '">' + icono('play_arrow') + 'Play now</a>' +
+              '<a class="nbHero-btn" href="' + url + '">' + icono('info') + 'More info</a>' +
             '</div>') +
           '</div></article>';
       }).join('') + '</div>' +
-      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-prev" aria-label="Anterior">' + icono('chevron_left') + '</button>' +
-      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-next" aria-label="Siguiente">' + icono('chevron_right') + '</button>' +
-      '<div class="nbHero-dots">' + items.map(function (_, n) { return '<button type="button" tabindex="-1" class="nbHero-dot' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '" aria-label="Ir a ' + (n + 1) + '"><i></i></button>'; }).join('') + '</div>';
+      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-prev" aria-label="Previous slide">' + icono('chevron_left') + '</button>' +
+      '<button type="button" tabindex="-1" class="nbHero-nav nbHero-next" aria-label="Next slide">' + icono('chevron_right') + '</button>' +
+      '<div class="nbHero-dots">' + items.map(function (_, n) { return '<button type="button" tabindex="-1" class="nbHero-dot' + (n === 0 ? ' is-active' : '') + '" data-i="' + n + '" aria-label="Go to slide ' + (n + 1) + '"><i></i></button>'; }).join('') + '</div>';
 
     var actual = 0, timer = null, slides = el.querySelectorAll('.nbHero-slide'), dots = el.querySelectorAll('.nbHero-dot');
-    // las imágenes se piden al llegar a cada título (y la del siguiente), no todas de golpe
+    // Load images for the current and next slides instead of fetching them all at once.
     function pedir(n) {
       var s = slides[(n + slides.length) % slides.length], bg = s.querySelector('[data-bg]'), lg = s.querySelector('[data-src]');
       if (bg) { bg.style.backgroundImage = 'url("' + bg.getAttribute('data-bg') + '")'; bg.removeAttribute('data-bg'); }
@@ -135,9 +135,9 @@
     el.querySelector('.nbHero-next').onclick = function () { ir(actual + 1); play(); };
     Array.prototype.forEach.call(dots, function (d) { d.onclick = function () { ir(+d.dataset.i); play(); }; });
     function pausa() { stop(); el.classList.add('is-paused'); }
-    // en táctil el navegador simula «mouseenter» al tocar y el carrusel se quedaba parado: solo con ratón de verdad
+    // Touch browsers can simulate mouseenter on tap and leave the carousel paused; only pause on hover-capable devices.
     if (window.matchMedia && matchMedia('(hover: hover)').matches) { el.addEventListener('mouseenter', pausa); el.addEventListener('mouseleave', play); }
-    // con mando o teclado no se cambia de título mientras el foco está en sus botones
+    // Keep the current slide while its buttons have keyboard or remote-control focus.
     el.addEventListener('focusin', pausa); el.addEventListener('focusout', play);
     var x0 = null;
     el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -165,7 +165,7 @@
     }).catch(function (e) { montando = false; console.warn('[NebulaHero]', e); });
   }
 
-  // «Ver ahora»: al llegar a la ficha pulsa su botón de reproducir una sola vez
+  // Play now: click the item's Play button once when its details page opens.
   function autoplay() {
     var id; try { id = sessionStorage.getItem('nbAutoplay'); } catch (e) { return; }
     if (!id || location.hash.indexOf('id=' + id) < 0) return;

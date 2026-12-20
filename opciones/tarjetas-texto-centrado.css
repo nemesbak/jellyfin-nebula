@@ -1,2 +1,2 @@
-/* Título y año de las tarjetas centrados (como Jellyfin por defecto). */
+/* Center card titles and years (like Jellyfin does by default). */
 .cardBox > .cardText, .cardBox > .cardTextCentered { justify-content: center !important; text-align: center !important; }

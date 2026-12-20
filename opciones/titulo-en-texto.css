@@ -1,5 +1,5 @@
-/* Muestra siempre el título en texto en la ficha, en lugar del logo de la película.
-   (Selectores tan específicos como los del tema para poder ganarles.) */
+/* Always show the text title on the item details page instead of the movie logo.
+   (Match the theme selectors' specificity so these rules can override them.) */
 html.layout-desktop body .itemDetailPage .detailLogo { display: none !important; }
 html.layout-desktop body .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.itemName,
 html.layout-desktop body .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName,

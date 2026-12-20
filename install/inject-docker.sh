@@ -1,22 +1,22 @@
 #!/bin/bash
-# Nebula — pone el carrusel en Jellyfin y/o Emby (y, opcionalmente, el tema en «CSS personalizado»).
-# Busca solo TODOS los Jellyfin y Emby del equipo: en contenedores Docker o instalados directamente en el sistema.
-# Idempotente: ejecutarlo de nuevo no duplica nada. Lo normal es usar install/nebula.sh, que llama a este.
+# Nebula — installs the carousel in Jellyfin and/or Emby and optionally adds the theme to Custom CSS.
+# Automatically finds all Jellyfin and Emby installations, in Docker containers or on the host.
+# Safe to run again: it does not add duplicates. Normally, use install/nebula.sh, which calls this script.
 #
-# Uso:  inject-docker.sh [contenedor | auto | host] [--cron | --watch | --uninstall]
-#   auto (por defecto)  todos los Jellyfin/Emby que encuentre (Docker y sistema)
-#   <contenedor>        solo ese contenedor de Docker
-#   host                solo la instalación directa en el sistema (sin Docker)
-#   --watch             se queda vigilando en bucle (lo usa el contenedor «nebula»)
-#   --cron              además lo programa cada 10 min en el crontab
-#   --uninstall         quita el carrusel (el CSS personalizado no se toca)
-# Variables opcionales:
-#   JELLYFIN_API_KEY / EMBY_API_KEY  clave de API: pone el tema en «CSS personalizado» si aún no lo tiene
-#                     (nunca borra lo que haya). Con los dos servidores, cada uno usa la suya.
-#   NEBULA_OPTIONS    opciones separadas por coma, p. ej. "cabecera-minima,acento-coral" (solo Jellyfin)
-#   INTERVAL          segundos entre comprobaciones con --watch (por defecto 600)
-#   SERVER_PORT       puerto interno si no es el habitual (se detecta solo: 8096, 8097, 8920)
-#   WEB               carpeta web si no está en el sitio habitual
+# Usage: inject-docker.sh [container | auto | host] [--cron | --watch | --uninstall]
+#   auto (default)      all Jellyfin/Emby installations it finds (Docker and host)
+#   <container>         only the specified Docker container
+#   host                only the native installation (no Docker)
+#   --watch             check continuously (used by the nebula container)
+#   --cron              also schedule a run every 10 minutes in the crontab
+#   --uninstall         remove the carousel without touching Custom CSS
+# Optional variables:
+#   JELLYFIN_API_KEY / EMBY_API_KEY  API key: adds the theme to Custom CSS if it is not already there
+#                     (keeps existing CSS). If both keys are set, each server uses its own.
+#   NEBULA_OPTIONS    comma-separated options, e.g. "cabecera-minima,acento-coral" (Jellyfin only)
+#   INTERVAL          seconds between checks in --watch mode (default: 600)
+#   SERVER_PORT       internal port if different (auto-detected ports: 8096, 8097, 8920)
+#   NEBULA_WEB        web directory if it is not in the usual location
 set -u
 ARG="${1:-${JELLYFIN_CONTAINER:-${EMBY_CONTAINER:-auto}}}"; MODO="${2:-}"
 case "$ARG" in --*) MODO="$ARG"; ARG="${JELLYFIN_CONTAINER:-${EMBY_CONTAINER:-auto}}" ;; esac
@@ -26,13 +26,13 @@ DIR="${NEBULA_DIR:-$HOME/.nebula-jellyfin}"
 WEBS="/jellyfin/jellyfin-web /usr/share/jellyfin/web /usr/lib/jellyfin/bin/jellyfin-web /app/emby/system/dashboard-ui /app/emby/dashboard-ui /opt/emby-server/system/dashboard-ui /system/dashboard-ui /usr/lib/emby-server/system/dashboard-ui /var/lib/emby/dashboard-ui"
 HAY_DOCKER=0; command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1 && HAY_DOCKER=1
 
-# --- acceso al destino: T = nombre del contenedor, o «host» para el propio sistema ---
+# --- target access: T is the container name, or "host" for the local system ---
 x()    { if [ "$T" = host ]; then "$@"; else docker exec "$T" "$@"; fi; }
 xi()   { if [ "$T" = host ]; then "$@"; else docker exec -i "$T" "$@"; fi; }
 meter() { if [ "$T" = host ]; then cp "$1" "$2" && chmod 644 "$2"; else docker cp "$1" "$T:$2" >/dev/null; fi; }
-nombre() { if [ "$T" = host ]; then echo "este equipo"; else echo "el contenedor «$T»"; fi; }
+nombre() { if [ "$T" = host ]; then echo "this machine"; else echo "container '$T'"; fi; }
 
-# ¿Jellyfin o Emby? Se mira qué carpeta web tiene
+# Identify Jellyfin or Emby by its web directory
 detectar() {
   local d; WEB=""
   for d in ${NEBULA_WEB:-} $WEBS; do
@@ -49,22 +49,22 @@ detectar() {
 
 carrusel() {
   local TMP L R V; TMP="$(mktemp)"
-  if x grep -q 'aurora-home.js' "$WEB/index.html" 2>/dev/null; then   # restos de la versión anterior (Aurora Glass)
+  if x grep -q 'aurora-home.js' "$WEB/index.html" 2>/dev/null; then   # Leftovers from the previous version (Aurora Glass)
     x sed -i 's#<script defer src="aurora-home.js?v=[^"]*"></script>##' "$WEB/index.html"; x rm -f "$WEB/aurora-home.js"
   fi
-  curl -fsSL "$REPO/$JS_SRC" -o "$TMP" || { echo "  ✗ No se pudo descargar el carrusel (¿hay internet?)"; rm -f "$TMP"; return 1; }
+  curl -fsSL "$REPO/$JS_SRC" -o "$TMP" || { echo "  ✗ Could not download the carousel. Check your internet connection."; rm -f "$TMP"; return 1; }
   L=$(md5sum < "$TMP" | cut -c1-32)
   R=$(x md5sum "$WEB/$JS" 2>/dev/null | cut -c1-32)
-  [ "$L" != "$R" ] && meter "$TMP" "$WEB/$JS" && echo "  ✓ Carrusel copiado"
+  [ "$L" != "$R" ] && meter "$TMP" "$WEB/$JS" && echo "  ✓ Copied the carousel script"
   rm -f "$TMP"
   V=${L:0:8}
   if ! x grep -q "$JS?v=$V" "$WEB/index.html"; then
     x sed -i -e "s#<script defer src=\"$JS?v=[^\"]*\"></script>##" \
-      -e "s#</body>#<script defer src=\"$JS?v=$V\"></script></body>#" "$WEB/index.html" && echo "  ✓ Carrusel enganchado"
+      -e "s#</body>#<script defer src=\"$JS?v=$V\"></script></body>#" "$WEB/index.html" && echo "  ✓ Added the carousel to the web client"
   fi
 }
 
-# Puerto interno: con red «host» el 8096 puede ser OTRO servidor (p. ej. Jellyfin junto a Emby)
+# Internal port: with host networking, port 8096 may belong to another server (e.g. Jellyfin alongside Emby)
 puerto() {
   local p info
   for p in ${SERVER_PORT:-} 8096 8097 8920; do
@@ -77,11 +77,11 @@ puerto() {
 tema_css() {
   [ -n "$KEY" ] || return 0
   local P H U B IMP o NB NL='\n'
-  P=$(puerto); [ -n "$P" ] || { echo "  · No encuentro el puerto de $SERVIDOR (usa SERVER_PORT=)"; return 0; }
+  P=$(puerto); [ -n "$P" ] || { echo "  · Could not find the port for $SERVIDOR (use SERVER_PORT=)"; return 0; }
   H="Authorization: MediaBrowser Token=\"$KEY\""
   U="http://localhost:$P$PRE/System/Configuration/branding"
-  B=$(x curl -fs -H "$H" -H "X-Emby-Token: $KEY" "$U") || { echo "  · No pude leer la configuración (¿clave de API correcta?)"; return 0; }
-  printf '%s' "$B" | grep -qiE 'nebula|aurora' && return 0     # ya tiene el tema: no se toca
+  B=$(x curl -fs -H "$H" -H "X-Emby-Token: $KEY" "$U") || { echo "  · Could not read the configuration. Check the API key."; return 0; }
+  printf '%s' "$B" | grep -qiE 'nebula|aurora' && return 0     # Leave the configuration alone if the theme is already installed
   IMP="@import url('$CDN/$CSS_SRC');"
   if [ "$SERVIDOR" = jellyfin ]; then
     for o in $(printf '%s' "${NEBULA_OPTIONS:-}" | tr ',' ' '); do IMP="$IMP$NL@import url('$CDN/opciones/${o%.css}.css');"; done
@@ -89,7 +89,7 @@ tema_css() {
   NB=$(printf '%s' "$B" | sed 's#"CustomCss":null#"CustomCss":""#' | \
        IMP="$IMP$NL" awk '{ i = index($0, "\"CustomCss\":\""); if (i) $0 = substr($0, 1, i + 12) ENVIRON["IMP"] substr($0, i + 13); print }')
   printf '%s' "$NB" | xi curl -fs -o /dev/null -X POST -H "$H" -H "X-Emby-Token: $KEY" -H 'Content-Type: application/json' \
-    --data-binary @- "$U" && echo "  ✓ Tema puesto en «CSS personalizado»"
+    --data-binary @- "$U" && echo "  ✓ Added the theme to Custom CSS"
 }
 
 quitar() {
@@ -98,10 +98,10 @@ quitar() {
     x sed -i "s#<script defer src=\"$j?v=[^\"]*\"></script>##" "$WEB/index.html"
     x rm -f "$WEB/$j"
   done
-  echo "  ✓ Carrusel quitado de $SERVIDOR ($(nombre))"
+  echo "  ✓ Removed the carousel from $SERVIDOR ($(nombre))"
 }
 
-# Lista de destinos: contenedores en marcha con Jellyfin/Emby dentro + el propio sistema si lo tiene instalado
+# Targets: running containers with Jellyfin/Emby, plus the host if either is installed there
 destinos() {
   case "$ARG" in
     host) echo host ;;
@@ -121,20 +121,20 @@ una_pasada() {
   local n=0
   for T in $(destinos); do
     if [ "$T" != host ] && ! docker inspect -f '{{.State.Running}}' "$T" 2>/dev/null | grep -q true; then
-      echo "El contenedor «$T» no está en marcha"; continue
+      echo "Container '$T' is not running"; continue
     fi
-    detectar || { echo "No encuentro Jellyfin ni Emby en $(nombre) (usa NEBULA_WEB=/ruta/a/la/web)"; continue; }
+    detectar || { echo "Could not find Jellyfin or Emby (target: $(nombre); set NEBULA_WEB=/path/to/web)"; continue; }
     n=$((n + 1))
     if [ "$MODO" = "--uninstall" ]; then quitar; continue; fi
-    echo "▶ $SERVIDOR en $(nombre)"
+    echo "▶ $SERVIDOR ($(nombre))"
     carrusel; tema_css
   done
-  [ "$n" -gt 0 ] || echo "No he encontrado ningún Jellyfin ni Emby en este equipo."
+  [ "$n" -gt 0 ] || echo "No Jellyfin or Emby installations found on this machine."
   [ "$n" -gt 0 ]
 }
 
 if [ "$MODO" = "--watch" ]; then
-  echo "Nebula vigilando cada ${INTERVAL:-600}s ($ARG)"
+  echo "Nebula is checking every ${INTERVAL:-600}s ($ARG)"
   while :; do una_pasada >/dev/null 2>&1 || true; sleep "${INTERVAL:-600}"; done
 fi
 
@@ -143,13 +143,13 @@ una_pasada; OK=$?
 if [ "$MODO" = "--uninstall" ]; then
   crontab -l 2>/dev/null | grep -vE "nebula-jellyfin|aurora-glass" | crontab - 2>/dev/null
   rm -f /etc/cron.d/nebula 2>/dev/null
-  echo "Listo. Recarga la web con Ctrl+F5 (el CSS personalizado quítalo a mano si quieres)."; exit 0
+  echo "Done. Refresh the web client with Ctrl+F5. If you want to remove Custom CSS, do so manually."; exit 0
 fi
 
 if [ "$MODO" = "--cron" ] && [ $OK = 0 ]; then
   mkdir -p "$DIR" && curl -fsSL "$REPO/install/inject-docker.sh" -o "$DIR/inject-docker.sh" && chmod +x "$DIR/inject-docker.sh"
   LINEA="*/10 * * * * $DIR/inject-docker.sh $ARG >/dev/null 2>&1 # nebula-jellyfin $ARG"
-  ( crontab -l 2>/dev/null | grep -v "nebula-jellyfin" | grep -v "aurora-glass"; echo "$LINEA" ) | crontab - && echo "Programado cada 10 min"
+  ( crontab -l 2>/dev/null | grep -v "nebula-jellyfin" | grep -v "aurora-glass"; echo "$LINEA" ) | crontab - && echo "Scheduled to run every 10 minutes"
 fi
-[ $OK = 0 ] && echo "Listo. Recarga la web con Ctrl+F5."
+[ $OK = 0 ] && echo "Done. Refresh the web client with Ctrl+F5."
 exit $OK

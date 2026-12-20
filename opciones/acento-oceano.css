@@ -1,4 +1,4 @@
-/* Color de acento: oceano. Cárgalo DESPUÉS del tema. */
+/* Accent color: ocean blue. Load it AFTER the theme. */
 :root {
   --nb-a1: #3b82f6; --nb-a1-rgb: 59,130,246;
   --nb-a2: #22d3ee; --nb-a2-rgb: 34,211,238;

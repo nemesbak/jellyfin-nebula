@@ -1,5 +1,5 @@
-/* Nebula: SOLO el carrusel de la portada, sin tema. Vale para Jellyfin y Emby.
-   Todas las reglas empiezan por .nbHero: no toca nada más de la interfaz. */
+/* Nebula: home-page carousel ONLY, without the theme. Works with Jellyfin and Emby.
+   All rules start with .nbHero, so the rest of the interface is unaffected. */
 .nbHero {
   --nb-ease: cubic-bezier(.2,.8,.2,1);
   position: relative; box-sizing: border-box; isolation: isolate; overflow: hidden;
@@ -38,7 +38,7 @@
 .nbHero-nav:hover { background: rgba(60,60,70,.9); }
 .nbHero-prev { left: 12px; }
 .nbHero-next { right: 12px; }
-/* botón de 24px de alto para acertar con el dedo; la raya visible mide 4px */
+/* the button is 24px tall for easier tapping; the visible line is 4px tall */
 .nbHero-dots { position: absolute; right: 4%; bottom: 6%; z-index: 3; display: flex; gap: 6px; }
 .nbHero-dot { position: relative; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: width .3s var(--nb-ease); }
 .nbHero-dot::before, .nbHero-dot i { content: ""; position: absolute; left: 0; top: 10px; height: 4px; border-radius: 4px; }

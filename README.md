@@ -6,8 +6,6 @@
 
 Glass effect · violet → cyan gradient · smooth animations · featured carousel
 
-**English** · [Español](README.es.md)
-
 ![Jellyfin 12](https://img.shields.io/badge/Jellyfin-12.x-8b5cf6?style=for-the-badge&logo=jellyfin&logoColor=white)
 ![Emby 4.9+](https://img.shields.io/badge/Emby-4.9+-52b54b?style=for-the-badge&logo=emby&logoColor=white)
 ![Install](https://img.shields.io/badge/install-1_minute-22d3ee?style=for-the-badge)
@@ -20,6 +18,8 @@ Glass effect · violet → cyan gradient · smooth animations · featured carous
 ---
 
 ## ✨ Before and after
+
+The original screenshots show a Spanish-language server. The local theme files use English for Nebula's own labels.
 
 ![Stock Jellyfin vs Nebula](screenshots/antes-despues.jpg)
 
@@ -47,47 +47,35 @@ Glass effect · violet → cyan gradient · smooth animations · featured carous
 
 ---
 
-## 🚀 Installing the theme (1 minute, nothing to install)
-
-> You only need to copy and paste **one line**. No files to touch, nothing to restart, and if you don't like it, removing it is just as easy.
+## 🚀 Installing the English theme
 
 **1.** Sign in to Jellyfin with an **administrator** account. Click your **user picture** (top right) → **Dashboard**.
 
 **2.** In the left menu, open **Branding** (appearance customization).
 
-**3.** In the **"Custom CSS code"** box, paste this line:
-
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/nebula.css');
-```
+**3.** Back up anything already in **Custom CSS code**, then paste the contents of this copy of [`nebula.css`](nebula.css) before your other CSS rules. If you already have a Nebula theme import from `nemesbak/jellyfin-nebula`, remove that import so you're not loading both versions. Keep any unrelated custom CSS, and keep all `@import` lines above the CSS rules.
 
 **4.** Click **Save** at the bottom.
 
 **5.** Reload the page with **Ctrl + F5** (Mac: **Cmd + Shift + R**). On mobile, close the app or tab and open it again.
 
-Done! 🎉 It applies to **all users** and updates itself whenever I improve the theme.
+This changes the theme for users who allow server custom CSS. It does not translate Jellyfin's built-in interface, library names, or media metadata. If Jellyfin's own menus are still in Spanish, set the display language to English in your Jellyfin user settings. Media descriptions and artwork come from your library's metadata.
 
-> 💡 Also want the **big home carousel** (the image at the top)? It's at the end: [🎠 Featured carousel](#-featured-carousel-optional).
+For the large home carousel, follow [Featured carousel](#-featured-carousel-optional) below. The original upstream URLs do not pick up changes made in this local copy.
 
 ---
 
 ## 🎨 Options
 
-Each option is **one more line** that you paste **below** the theme line, in the same "Custom CSS code" box (*Dashboard → Branding*). Combine as many as you like.
-
-> The option file names are in Spanish — just copy them as they are.
+Copy the contents of any option file you want and paste them **after** the theme CSS in the same Custom CSS box. If you already import an option from upstream, replace that import with the pasted option so it takes effect after the theme. The original filenames are kept so existing links still work.
 
 ### 🌈 Accent color
 
-Swap the violet → cyan for another color. Use **only one** of these lines:
+Swap the violet → cyan for another color. Use **only one** of these files:
 
 ![Accent colors](screenshots/opcion-acentos.png)
 
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/acento-coral.css');
-```
-
-Replace `acento-coral` with the one you want: `acento-coral` (coral) · `acento-esmeralda` (emerald) · `acento-oceano` (ocean) · `acento-rosa` (pink) · `acento-oro` (gold) · `acento-blanco` (white).
+[Coral](opciones/acento-coral.css) · [Emerald](opciones/acento-esmeralda.css) · [Ocean](opciones/acento-oceano.css) · [Pink](opciones/acento-rosa.css) · [Gold](opciones/acento-oro.css) · [White](opciones/acento-blanco.css)
 
 <details>
 <summary>🎛️ Want your own exact color?</summary>
@@ -109,12 +97,12 @@ Jellyfin 12 puts your libraries in the top bar. If you prefer a cleaner bar:
 
 ![Top bar options](screenshots/opcion-cabecera.png)
 
-| I want… | Paste this line |
+| I want… | Copy this file's contents |
 |---|---|
-| A **minimal** bar (just logo, search and user) | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/cabecera-minima.css');` |
-| Hide only the **libraries** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/ocultar-bibliotecas-cabecera.css');` |
-| Hide only **Favorites** | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/ocultar-favoritos-cabecera.css');` |
-| Hide only the **"More"** menu | `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/ocultar-menu-mas.css');` |
+| A **minimal** bar (just logo, search and user) | [Minimal top bar](opciones/cabecera-minima.css) |
+| Hide only the **libraries** | [Hide libraries](opciones/ocultar-bibliotecas-cabecera.css) |
+| Hide only **Favorites** | [Hide Favorites](opciones/ocultar-favoritos-cabecera.css) |
+| Hide only the **"More"** menu | [Hide the More menu](opciones/ocultar-menu-mas.css) |
 
 > You don't lose anything: libraries are still under "My Media" on the home page and in the ☰ menu.
 
@@ -124,9 +112,7 @@ By default the item page shows the movie's **logo**. If you prefer the written n
 
 ![Logo or text title](screenshots/opcion-titulo.jpg)
 
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/titulo-en-texto.css');
-```
+[Use text titles](opciones/titulo-en-texto.css)
 
 ### 🃏 Centered card text
 
@@ -134,29 +120,17 @@ Nebula left-aligns the title and year. To center them like stock Jellyfin:
 
 ![Card text](screenshots/opcion-tarjetas.jpg)
 
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/tarjetas-texto-centrado.css');
-```
+[Center card text](opciones/tarjetas-texto-centrado.css)
 
 ### 🐢 No animations
 
 For slow devices, TVs, or if you just don't like the effects. Everything appears instantly:
 
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/sin-animaciones.css');
-```
+[Disable animations](opciones/sin-animaciones.css)
 
 ### 📋 Full example
 
-This is what the box would look like with the theme + coral accent + minimal bar:
-
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/nebula.css');
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/acento-coral.css');
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/cabecera-minima.css');
-```
-
-> ⚠️ `@import` lines must go **at the very top** of the box, before any other CSS you have.
+For the theme with a coral accent and a minimal top bar, paste the contents of [`nebula.css`](nebula.css), then [Coral](opciones/acento-coral.css), then [Minimal top bar](opciones/cabecera-minima.css).
 
 ---
 
@@ -175,28 +149,22 @@ Using **Emby**? Nebula is also available for Emby 4.9 / 4.10, with the same look
 </tr>
 </table>
 
-**1. The theme (1 minute):** in Emby click the gear **⚙ (Manage Emby Server) → Dashboard → General**, and in **"Custom CSS"** paste:
+**1. The theme:** in Emby click the gear **⚙ (Manage Emby Server) → Dashboard → General** and paste the contents of [`emby/nebula-emby.css`](emby/nebula-emby.css) into **Custom CSS**. Remove any existing import of the same upstream theme, then save and reload with **Ctrl + F5**.
 
-```css
-@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/emby/nebula-emby.css');
-```
+**2. The carousel (optional):** use the [manual install](#-featured-carousel-optional) with [`emby/nebula-emby-home.js`](emby/nebula-emby-home.js) to get the English carousel.
 
-Save and reload with **Ctrl + F5**.
-
-**2. The carousel (optional):** installed with the **same command** as for Jellyfin ([see below](#-featured-carousel-optional)). The installer finds your Emby on its own (and your Jellyfin, if you have both).
-
-> On Emby the carousel supports the same `--nb-hero-*` settings (paste them in "Custom CSS" below the `@import`). The files in `opciones/` are for the Jellyfin 12 top bar and don't apply to Emby.
+> Emby supports the `--nb-hero-*` settings below unless marked Jellyfin-only. Paste them after the theme in **Custom CSS**. The option stylesheets above are for Jellyfin.
 
 ---
 
 ## ❓ FAQ
 
 <details>
-<summary><b>I pasted the line and nothing changed</b></summary>
+<summary><b>I pasted the CSS and nothing changed</b></summary>
 
 1. Make sure you clicked **Save**.
 2. Reload with **Ctrl + F5** (the browser caches the old version).
-3. Check that the line is the **first one** in the box, with no stray characters before it.
+3. Check that you pasted the contents of `nebula.css`, not just the filename, and that your client allows server custom CSS.
 </details>
 
 <details>
@@ -206,9 +174,9 @@ It works everywhere Jellyfin's **web client** is used: browsers (desktop and mob
 </details>
 
 <details>
-<summary><b>Do I need to update anything when you release improvements?</b></summary>
+<summary><b>Does my local copy update automatically?</b></summary>
 
-No. The line always points to the latest version. It can take a few hours to reach you because of caching; a **Ctrl + F5** helps.
+No. To update, replace the pasted CSS and optional carousel script with the files from your updated local copy.
 </details>
 
 <details>
@@ -220,7 +188,7 @@ It's built for **Jellyfin 12**. On 10.x it partly works (the top bar and setting
 <details>
 <summary><b>How do I remove it?</b></summary>
 
-Delete the lines from the "Custom CSS code" box (*Dashboard → Branding*), save and reload. Jellyfin goes back to how it was. (If you installed the carousel, see [how to remove it](#-removing-the-carousel).)
+Remove the Nebula CSS from **Custom CSS code** (*Dashboard → Branding*), or restore your backup, then save and reload. If you installed the carousel, see [how to remove it](#-removing-the-carousel).
 </details>
 
 ---
@@ -233,7 +201,28 @@ The carousel is the **big image on the home page** that rotates on its own: rece
 
 > 🤔 **Why is it separate?** Jellyfin only allows CSS (colors and shapes). The carousel is a small program (JavaScript), and adding it requires giving Jellyfin permission once. It only adds the carousel and touches nothing else.
 
-### ⚡ Install: one command
+### Install the English carousel
+
+If you already installed the upstream carousel with a watcher or scheduled task, [remove it](#-removing-the-carousel) **before** installing the local script. Otherwise, the watcher can restore the Spanish version. Choose **one** of these methods:
+
+- **Jellyfin plugin:** Use a JavaScript injection plugin or install one by following its own instructions. Add a script with the full contents of [`nebula-home.js`](nebula-home.js), replacing any existing Nebula script. **Do not paste `install/cargador.js`**: it loads the original upstream script.
+- **Manual install:** Copy [`nebula-home.js`](nebula-home.js) to Jellyfin's web folder (usually `jellyfin-web`). For Emby, use [`emby/nebula-emby-home.js`](emby/nebula-emby-home.js) and the `dashboard-ui` folder. Back up `index.html` and insert the matching tag just before `</body>`:
+
+   ```html
+   <!-- Jellyfin -->
+   <script defer src="nebula-home.js"></script>
+   ```
+
+   ```html
+   <!-- Emby -->
+   <script defer src="nebula-emby-home.js"></script>
+   ```
+
+Save and reload with **Ctrl + F5**. Server updates can overwrite a manual install.
+
+### Original upstream installer
+
+> The command and Docker examples in this section download the original upstream files, not the English files in this folder. To use this translation, follow the local installation steps above instead.
 
 Open a **terminal on the machine where Jellyfin or Emby runs**, paste this and press Enter:
 
@@ -247,8 +236,6 @@ The installer does everything by itself:
 - 🔍 **Finds** all your Jellyfin and Emby servers, whether in Docker or installed directly. You don't need to know what anything is called.
 - 🎠 **Adds** the carousel to each one.
 - 🔁 **Re-adds it** automatically when you update Jellyfin/Emby (updates wipe it) and after a server reboot.
-
-> The installer's messages are in Spanish, but there's nothing to answer — it runs on its own.
 
 #### 📍 Where do I paste the command?
 
@@ -344,27 +331,6 @@ With your API key, the installer also pastes the theme line into "Custom CSS" (o
 3. Optional, Jellyfin only: add `NEBULA_OPTIONS=acento-coral,cabecera-minima` before `bash`.
 </details>
 
-<details>
-<summary>🧩 No terminal: "JavaScript Injector" plugin (Jellyfin only)</summary>
-
-1. Install a JavaScript injection plugin for Jellyfin (e.g. **JavaScript Injector**) from *Dashboard → Plugins → Catalog*. If it's not listed, first add its repository following the plugin's own instructions.
-2. Restart Jellyfin.
-3. On the plugin's page, create a new script and paste the contents of [`install/cargador.js`](install/cargador.js).
-4. Save and reload with **Ctrl + F5**.
-</details>
-
-<details>
-<summary>🛠️ Manually (advanced)</summary>
-
-Copy [`nebula-home.js`](nebula-home.js) (Emby: [`emby/nebula-emby-home.js`](emby/nebula-emby-home.js)) into the web folder (Jellyfin: `jellyfin-web` · Emby: `dashboard-ui`) and add this right before `</body>` in its `index.html`:
-
-```html
-<script defer src="nebula-home.js"></script>
-```
-
-> Updates overwrite `index.html`: you'll have to redo this after each one (the command above does it for you).
-</details>
-
 ### 🎛️ Customizing the carousel
 
 Configured from the **same "Custom CSS code" box**, below the theme lines. Only add what you want to change:
@@ -403,17 +369,19 @@ Configured from the **same "Custom CSS code" box**, below the theme lines. Only 
 :root { --nb-hero-source: favorites; --nb-hero-unwatched: 0; }
 ```
 
-> Just want to hide the carousel for a while without uninstalling it? Paste `@import url('https://cdn.jsdelivr.net/gh/nemesbak/jellyfin-nebula@main/opciones/sin-carrusel.css');`
+> Just want to hide the carousel for a while without uninstalling it? Paste the contents of [Hide carousel](opciones/sin-carrusel.css) after the theme CSS.
 
 ### 🧹 Removing the carousel
 
-Paste this in the same terminal where you installed it:
+For a plugin install, delete the Nebula script in the plugin. For a manual install, remove the script tag you added from `index.html` and remove the carousel JavaScript file you copied into the web folder. Save and reload.
+
+If you installed the upstream watcher through Compose or Portainer, remove its `nebula` service or stack first. Then run the upstream uninstaller on the same host, with root privileges:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/nemesbak/jellyfin-nebula/main/install/nebula.sh | sudo bash -s -- --uninstall
 ```
 
-It removes the carousel from all your Jellyfin/Emby servers, plus the container or task that was watching it. The theme (CSS) is left untouched. If you installed it with **Compose**, also delete the `nebula` service from your file. If you used the plugin, delete the script there.
+If you're already root, omit `sudo` but keep `-s -- --uninstall`. This removes the watcher and the upstream carousel from **all Jellyfin and Emby installations it detects on that host**. It leaves Custom CSS untouched.
 
 ---
 

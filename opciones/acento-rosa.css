@@ -1,4 +1,4 @@
-/* Color de acento: rosa. Cárgalo DESPUÉS del tema. */
+/* Accent color: pink. Load it AFTER the theme. */
 :root {
   --nb-a1: #ec4899; --nb-a1-rgb: 236,72,153;
   --nb-a2: #a855f7; --nb-a2-rgb: 168,85,247;

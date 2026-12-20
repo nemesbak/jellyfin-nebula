@@ -1,4 +1,4 @@
-/* Color de acento: coral. Cárgalo DESPUÉS del tema. */
+/* Accent color: coral. Load it AFTER the theme. */
 :root {
   --nb-a1: #ff6b6b; --nb-a1-rgb: 255,107,107;
   --nb-a2: #ffa94d; --nb-a2-rgb: 255,169,77;

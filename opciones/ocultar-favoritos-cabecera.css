@@ -1,2 +1,2 @@
-/* Oculta el botón "Favoritos" de la barra superior. */
+/* Hide the "Favorites" button from the top bar. */
 .MuiAppBar-root [href^="#/home?tab=1"] { display: none !important; }
